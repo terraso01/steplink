@@ -1,83 +1,232 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="ja" class="scroll-smooth">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>重要事項説明書・割賦販売利用規約 | Step Link</title>
+  <title>利用規約 | Step Link（ステップリンク）</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Zen+Maru+Gothic:wght@700;900&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Noto Sans JP', sans-serif;
+    }
+    .font-maru {
+      font-family: 'Zen Maru Gothic', sans-serif;
+    }
+    .grad-bg {
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    }
+  </style>
 </head>
-<body class="bg-slate-50 text-slate-800 font-sans leading-relaxed">
+<body class="bg-[#faf9f6] text-slate-700 leading-relaxed selection:bg-emerald-500 selection:text-white">
 
-  <header class="bg-white shadow-sm sticky top-0 z-50">
-    <div class="max-w-4xl mx-auto px-4 h-16 flex items-center">
-      <a href="index.html" class="text-2xl font-bold text-slate-800 tracking-tight">
-        Step<span class="text-emerald-500">Link</span>
+  <!-- ヘッダー -->
+  <header class="bg-white/90 backdrop-blur-md shadow-sm sticky top-0 z-50 border-b border-emerald-100/80">
+    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-2 group">
+        <span class="w-8 h-8 rounded-xl grad-bg text-white flex items-center justify-center font-maru font-black text-lg shadow-sm">S</span>
+        <span class="text-2xl font-maru font-black text-slate-800 tracking-tight group-hover:text-emerald-600 transition">Step<span class="text-emerald-500">Link</span></span>
+      </a>
+      <a href="index.html" class="text-xs md:text-sm font-bold text-emerald-700 hover:text-emerald-500 transition flex items-center gap-1.5">
+        <i class="fas fa-arrow-left"></i> トップページへ戻る
       </a>
     </div>
   </header>
 
-  <main class="max-w-3xl mx-auto px-4 py-12">
-    <div class="bg-white p-8 md:p-12 rounded-2xl shadow-sm border border-slate-100">
-      <h1 class="text-2xl font-bold mb-8 text-center border-b pb-4">重要事項説明書・割賦販売利用規約</h1>
+  <!-- メインコンテンツ -->
+  <main class="max-w-4xl mx-auto px-4 py-12 md:py-16">
+    <div class="bg-white rounded-3xl p-6 sm:p-10 md:p-12 shadow-sm border border-slate-200/80">
       
-      <div class="space-y-8 text-sm text-slate-700">
-        <p>本規約は、Step Link（以下「当店」といいます）が提供するスマートフォン等の独自分割プログラム（以下「本プログラム」といいます）および付帯保証サービス「ツナグ保証」（以下「本保証」といいます）の契約条件を定めるものです。お申込みにあたり、以下の内容を十分にご確認・ご同意いただく必要があります。</p>
+      <!-- タイトル -->
+      <div class="text-center border-b-2 border-emerald-100 pb-8 mb-8">
+        <span class="inline-block bg-emerald-50 text-emerald-700 text-xs font-bold px-3.5 py-1 rounded-full mb-3">TERMS OF SERVICE</span>
+        <h1 class="font-maru text-2xl md:text-3xl font-black text-slate-800 mb-2">Step Link 利用規約</h1>
+        <p class="text-xs md:text-sm text-slate-500">ご契約・ご利用前に必ずお読みください</p>
+      </div>
+
+      <!-- リード文 -->
+      <div class="bg-[#f2faf6] border border-emerald-100 rounded-2xl p-5 md:p-6 mb-10 text-sm text-slate-700 leading-relaxed">
+        この利用規約（以下「本規約」といいます）は、Step Link（以下「当方」といいます）が提供するスマートフォン端末のレンタルサービス（所定期間満了後の所有権移転特約付）および任意オプションの保守保証サービス（以下総称して「本サービス」といいます）の利用条件を定めるものです。申込者は、本規約のすべてに同意したうえで本サービスを利用するものとします。
+      </div>
+
+      <!-- 条文一覧 -->
+      <div class="space-y-9 text-sm md:text-[15px] text-slate-700 leading-loose">
 
         <section>
-          <h2 class="text-lg font-bold mb-3 text-slate-900 border-l-4 border-emerald-500 pl-3">第1条（プログラムの概要）</h2>
-          <ol class="list-decimal pl-5 space-y-2">
-            <li>本プログラムは、当店が販売する厳選リファービッシュ端末（以下「対象端末」といいます）を、頭金および所定の回数による月々定額の分割払いでご購入いただく割賦販売契約です。</li>
-            <li>当店は信販会社等を介さず、独自の基準に基づき公正な利用審査を行います。</li>
+          <h2 class="font-maru text-lg md:text-xl font-bold text-slate-800 bg-emerald-50/70 border-l-4 border-emerald-500 px-4 py-2 rounded-r-xl mb-4">
+            第1条（本サービスの内容および性質）
+          </h2>
+          <ol class="list-decimal pl-6 space-y-2.5">
+            <li>本サービスは、申込者の希望に基づき、当方が申込者専用のスマートフォン端末（リユース品・中古品を含みます）を代理で買付（仕入れ）・手配および<strong class="text-slate-900">Apple公式の正規デバイス管理機能（MDM：モバイルデバイス管理等）</strong>の初期設定を行い、申込者に対して有償で貸与（レンタル）するとともに、所定の契約期間満了および全債務の完済をもって端末の所有権を申込者へ移転（譲渡）するものです（※MDMは端末の不正利用や紛失・未払いリスクに備えるための公式管理機能であり、端末の違法な改造や不正な改変を行うものではありません）。</li>
+            <li>希望者に対しては、任意の有料オプションとして保守保証サービス（以下「ツナグ保証」といいます）を提供いたします。</li>
+            <li>本サービスは端末の貸与のみを目的としており、通信回線・SIMカードの契約、開通手続きおよび通信設定（APN設定等）は、すべて申込者自身の責任と負担において行うものとします。</li>
           </ol>
         </section>
 
         <section>
-          <h2 class="text-lg font-bold mb-3 text-slate-900 border-l-4 border-emerald-500 pl-3">第2条（お支払い条件および所有権留保）</h2>
-          <ol class="list-decimal pl-5 space-y-2">
-            <li>お客様は、契約時に合意した頭金を所定の方法（振込等）にて支払うものとします。</li>
-            <li>月々の分割金（端末代金および本保証料の合算額）は、毎月指定の期日（お客様の給与受取日等の合意期日）までに指定の口座へお支払いいただきます。</li>
-            <li><strong>【所有権の留保】対象端末の所有権は、分割代金の全額が完済されるまで当店に留保されます。</strong>完済に至るまで、お客様は端末を善良なる管理者の注意をもって使用するものとし、第三者への転売、譲渡、質入れ、担保提供その他の処分行為を一切行ってはなりません。</li>
-            <li>全ての分割金の完済が確認された時点で、対象端末の完全な所有権はお客様へ即時移転します。</li>
+          <h2 class="font-maru text-lg md:text-xl font-bold text-slate-800 bg-emerald-50/70 border-l-4 border-emerald-500 px-4 py-2 rounded-r-xl mb-4">
+            第2条（仮申し込み・本契約の成立および完全受注手配に関する特約）
+          </h2>
+          <ol class="list-decimal pl-6 space-y-2.5">
+            <li>申込者は、当方ウェブサイトまたは公式LINEを通じて仮申し込みおよび希望機種の相談を行うものとし、仮申し込みの段階では本契約は成立しないものとします。</li>
+            <li>仮申し込み後、申込者が本規約および重要事項説明書に同意のうえ、当方が実施する独自審査を通過しプラン内容が確定した後、<strong class="text-slate-900">原則として2日以内</strong>に当方指定の口座へ初回費用（初期手配手数料・初回レンタル料等）をお振込みいただくものとします。なお、期限内にご入金の確認が取れない場合、当該仮申し込みおよび審査通過の権利は自動的にキャンセル（取消）扱いとなります。</li>
+            <li>本契約は、前項に基づく初回費用の着金を当方が確認した時点をもって正式に成立するものとします。</li>
+            <li>当サービスは、本契約の成立と同時に申込者専用の端末を代理で買付・確保し、システム登録作業を行う<strong class="text-slate-900">「完全受注手配方式」</strong>を採用しております。</li>
+            <li>申込者は、本契約成立後（初回費用のご入金確認後）は、発送前であっても申込者都合によるキャンセル、機種・容量・プランの変更、および返金には一切応じられないことをあらかじめ承諾するものとします。</li>
+            <li>本サービスは通信販売に該当するため、特定商取引法に基づくクーリングオフ制度の適用対象外となります。</li>
           </ol>
         </section>
 
         <section>
-          <h2 class="text-lg font-bold mb-3 text-slate-900 border-l-4 border-emerald-500 pl-3">第3条（セキュリティ管理システム「MDM」の運用）</h2>
-          <ol class="list-decimal pl-5 space-y-2">
-            <li>当店では、分割期間中の不正転売防止、盗難抑止、および端末の安心安全な稼働を保護する目的で、対象端末にデバイス管理システム（MDM）を標準適用しています。</li>
-            <li><strong>【セキュリティロックの作動】</strong>月々の分割金のお支払いが合意期日を過ぎて遅延し、当店からの確認連絡に対して正当な理由なくご対応いただけない場合、<strong>対象端末の利用を一時的に制限（画面遠隔ロック）する措置</strong>が自動的に作動します。本制限は、遅延代金の入金が確認され次第、速やかに解除されます。</li>
-            <li>分割代金が完済された場合、当店は即座にMDMプロファイルを完全解除・消去し、通常のSIMフリー端末としてお客様へ引き渡します。</li>
+          <h2 class="font-maru text-lg md:text-xl font-bold text-slate-800 bg-emerald-50/70 border-l-4 border-emerald-500 px-4 py-2 rounded-r-xl mb-4">
+            第3条（端末の発送および未発送時の返金）
+          </h2>
+          <ol class="list-decimal pl-6 space-y-2.5">
+            <li>当方は、本契約成立（初回費用の着金確認）後、端末の買付・検品およびApple公式の正規管理機能（MDM等）の初期設定作業を行ったうえで、<strong class="text-slate-900">原則として毎月10日・20日・30日（2月の場合は末日、また該当日が土日祝日の場合は翌営業日）のいずれかの指定発送日</strong>に、申込者指定の住所へ追跡番号付きの配送方法にて発送し、発送完了後に追跡番号を通知いたします（※ご入金確認のタイミングにより、発送まで最大10営業日程度のお時間をいただきます）。</li>
+            <li>万が一、当方の責に帰すべき事由（市場での急な在庫確保不可や重大な配送事故等）により、所定の発送予定日を過ぎても端末を発送できない場合は、受領済みの初回費用の全額（100%）を速やかに申込者指定の口座へ返金いたします（振込手数料は当方負担）。</li>
           </ol>
         </section>
 
         <section>
-          <h2 class="text-lg font-bold mb-3 text-slate-900 border-l-4 border-emerald-500 pl-3">第4条（ツナグ保証プログラムの提供条件）</h2>
-          <ol class="list-decimal pl-5 space-y-2">
-            <li>分割期間中は、端末の自然故障・破損に備える保守サポートとして「ツナグ保証」が付帯します。</li>
-            <li>保証利用時の修理・交換にあたっては、機種区分に応じた所定の「お客様自己負担金」を事前にお支払いいただきます。</li>
-            <li><strong>【完済後の継続サブスクリプション】</strong>端末代金完済後も、お客様の継続的な安心をサポートするため、ツナグ保証は月額定額プランとして自動継続されます。</li>
-            <li><strong>【保証の停止および自動解約】</strong>完済後、月額保証料のお支払いが期日までに確認できなかった場合、翌月以降の保証サービスの提供は一時停止されます。お支払いの滞納が2回（2ヶ月連続）に達した時点で、本保証は自動的に解約・失効となり、以後の請求は発生しません。また、お客様からの事前のお申し出により、いつでも解約が可能です。</li>
+          <h2 class="font-maru text-lg md:text-xl font-bold text-slate-800 bg-emerald-50/70 border-l-4 border-emerald-500 px-4 py-2 rounded-r-xl mb-4">
+            第4条（リユース端末の特性・初期不良対応およびすり替え防止規定）
+          </h2>
+          <ol class="list-decimal pl-6 space-y-2.5">
+            <li>提供する端末はリユース品（中古品）であるため、通常使用に支障のない微細な外装の傷・使用感や、バッテリーの経年劣化（消耗）については正常品の範囲内とし、初期不良・交換・返金の対象外となります。</li>
+            <li>端末の到着後、<strong class="text-slate-900">到着日を含め1日以内（到着日の翌日中まで）</strong>に、事前の説明と著しく異なる状態または重大な初期不良（電源が入らない、充電不可、通信・操作不能等）が確認された場合は、公式LINE等を通じて速やかに当方へ連絡するものとします。</li>
+            <li>前項の連絡を受けた場合、当方は<strong class="text-slate-900">すり替えおよび不正防止の観点から、原則として金銭の返金ではなく、端末の状態およびシリアル番号（IMEI）等の照合・確認を行ったうえで、速やかに同等品との交換対応（送料当方負担）</strong>を行います。なお、代替品の確保が困難な場合に限り、返送および検品完了後に協議のうえ返金等の対応を行うものとします。</li>
+            <li>到着日の翌日を過ぎてからの申し出、または申込者の過失による落下・破損・水没・改造・設定ミス・SIMカードの相性等に起因する不具合については、交換・返金の対象外となります。</li>
+            <li>交換対応にあたっては、発送時に記録した端末のシリアル番号・IMEI・外観データ等と厳密に照合いたします。万が一、別端末とのすり替え、意図的な破損・改変、または虚偽の申告が確認された場合は、交換・返金には一切応じず、即時の契約解除・損害賠償請求および警察への被害届提出等の法的措置を講じます。</li>
           </ol>
         </section>
 
         <section>
-          <h2 class="text-lg font-bold mb-3 text-slate-900 border-l-4 border-emerald-500 pl-3">第5条（期限の利益の喪失および法的措置）</h2>
-          <p class="mb-2">お客様に以下の事由が発生した場合、お客様は当然に期限の利益を失い、残存する全分割代金を直ちに一括して支払う義務を負います。</p>
-          <ol class="list-decimal pl-5 space-y-2">
-            <li>分割金の支払いを著しく怠り、相当の期間を定めた催告に応じないとき</li>
-            <li>完済前に対象端末を転売、譲渡、または初期化して不正に処分しようとしたとき</li>
-            <li>虚偽の申告または身分偽装を行ってお申込みされたことが判明したとき</li>
-            <li>音信不通等により悪質な持ち逃げと合理的に判断される場合、当店は法的債権回収手続きの着手、ならびに警察への被害届提出等の断固たる措置を講じます。</li>
+          <h2 class="font-maru text-lg md:text-xl font-bold text-slate-800 bg-emerald-50/70 border-l-4 border-emerald-500 px-4 py-2 rounded-r-xl mb-4">
+            第5条（レンタル料金の支払い方法および遅延・支払不能時の措置）
+          </h2>
+          <ol class="list-decimal pl-6 space-y-2.5">
+            <li>申込者は、契約時に定めた支払スケジュールに従い、毎月の支払期日までに当方指定の銀行口座へ月額レンタル料金を振り込むものとします（振込手数料は申込者負担）。</li>
+            <li>やむを得ない事情により支払いが遅れる場合は、<strong class="text-slate-900">必ず支払期日の前日まで</strong>に当方へ連絡するものとします。</li>
+            <li>連絡なく支払期日を経過した場合、または当方の督促に応じず支払いが滞った場合、当方は年14.6%の割合による遅延損害金を請求できるものとします。</li>
+            <li>経済的事情等によりレンタル料金の継続的な支払いが困難（支払不能）となった場合、申込者は直ちにその旨を当方へ報告するとともに、当方の指示に従い、速やかにレンタル端末を当方へ返却（返送送料は申込者負担）するものとします。なお、端末を返却した場合であっても、返却完了日までの既経過分の未払レンタル料金、遅延損害金、および返却時の端末状態に応じた修理費・損害金等の精算義務は免除されないものとします。</li>
+          </ol>
+        </section>
+
+        <section>
+          <h2 class="font-maru text-lg md:text-xl font-bold text-slate-800 bg-emerald-50/70 border-l-4 border-emerald-500 px-4 py-2 rounded-r-xl mb-4">
+            第6条（端末の所有権および所有権移転・禁止事項）
+          </h2>
+          <ol class="list-decimal pl-6 space-y-2.5">
+            <li>レンタル期間中における端末の所有権は、すべて当方に帰属します。</li>
+            <li>申込者が契約時に定めたレンタル期間を満了し、かつレンタル料金・遅延損害金・オプション料金その他本契約に基づく一切の債務を完済した時点をもって、端末の所有権は当方から申込者へ無償にて移転するものとします。所有権移転後、当方は端末に導入していたApple公式の正規管理機能（MDM等）の解除手続きを行います。</li>
+            <li>所有権が申込者へ移転するまでの間、申込者は善良なる管理者の注意をもって端末を使用・保管するものとし、以下の行為を固く禁じます。
+              <ul class="list-none pl-4 mt-2 space-y-1.5 text-slate-600">
+                <li>(1) 第三者への譲渡、転売、転貸（又貸し）、質入れ、その他担保に供する行為（発覚した場合は横領罪等の刑事告訴および民事上の損害賠償請求の対象となります）</li>
+                <li>(2) 当方が導入したApple公式の正規管理機能（MDM等）の不正な解除、初期化、改変行為</li>
+                <li>(3) 特殊詐欺、不正契約、違法行為、迷惑行為その他公序良俗に反する目的での利用</li>
+              </ul>
+            </li>
+          </ol>
+        </section>
+
+        <section>
+          <h2 class="font-maru text-lg md:text-xl font-bold text-slate-800 bg-emerald-50/70 border-l-4 border-emerald-500 px-4 py-2 rounded-r-xl mb-4">
+            第7条（届出事項の変更義務）
+          </h2>
+          <ol class="list-decimal pl-6 space-y-2.5">
+            <li>申込者は、氏名、住所、電話番号、メールアドレス、LINEアカウント、勤務先、緊急連絡先等の届出事項に変更が生じた場合、変更日から7日以内に当方へ届け出るものとします。</li>
+            <li>前項の届出を怠ったことにより当方からの連絡・通知が到達しなかった場合であっても、通常到達すべき時に到達したものとみなし、当方は連絡不能による契約違反として第8条の措置を講じることができるものとします。</li>
+          </ol>
+        </section>
+
+        <section>
+          <h2 class="font-maru text-lg md:text-xl font-bold text-slate-800 bg-emerald-50/70 border-l-4 border-emerald-500 px-4 py-2 rounded-r-xl mb-4">
+            第8条（遠隔ロックおよび契約の即時解除・端末返還義務）
+          </h2>
+          <ol class="list-decimal pl-6 space-y-2.5">
+            <li>申込者が以下のいずれかに該当した場合、当方は何らの催告なく直ちに本契約を解除できるものとし、申込者は未払いのレンタル料金および違約金・損害金を直ちに支払う義務を負うものとします。
+              <ul class="list-none pl-4 mt-2 space-y-1.5 text-slate-600">
+                <li>(1) レンタル料金の支払いを1回でも怠り、当方の催告後も指定期日までに入金がない場合</li>
+                <li>(2) 申込内容に虚偽の申告があった場合、または反社会的勢力に該当することが判明した場合</li>
+                <li>(3) 第6条第3項の禁止事項に違反した場合、または連絡不能となった場合</li>
+              </ul>
+            </li>
+            <li>前項に該当する場合、当方は事前通知のうえ（緊急やむを得ない場合は通知なく）、<strong class="text-slate-900">レンタル端末の遠隔利用制限（遠隔ロック）および機能制限</strong>を実行できるものとし、さらに<strong class="text-slate-900">所有権に基づく端末の即時返還</strong>を請求できるものとします。</li>
+            <li>申込者は、端末を返却する際、自己の責任においてデータのバックアップおよびApple ID・Googleアカウント等のアクティベーションロック解除（ログアウト・初期化）を行ったうえで返送するものとします。ロック解除が行われないまま返却された場合、または返還請求に応じない場合、当方は端末本体相当額および解除・回収に要する費用の全額を損害賠償として請求できるものとします。</li>
+            <li>遠隔ロック実行中または端末返還時に生じたデータの消失や業務・生活上の損害について、当方は一切の責任を負いません。</li>
+          </ol>
+        </section>
+
+        <section>
+          <h2 class="font-maru text-lg md:text-xl font-bold text-slate-800 bg-emerald-50/70 border-l-4 border-emerald-500 px-4 py-2 rounded-r-xl mb-4">
+            第9条（ツナグ保証（任意オプション）について）
+          </h2>
+          <ol class="list-decimal pl-6 space-y-2.5">
+            <li>「ツナグ保証」は、申込者の希望により加入する任意の有料オプションサービスです。未加入の場合、レンタル期間中の端末の故障・破損・水没・紛失・不具合等（第4条に定める初期不良期間経過後のもの）については、すべて申込者の自己責任および自己負担（修理代金または端末弁償金の支払い）となります。</li>
+            <li>ツナグ保証への加入者は、別途定める保証規定に基づき、端末の故障・トラブル時のサポートを受けることができます。ただし、レンタル料金またはオプション料金の滞納がある場合、および規約違反がある場合は保証の対象外となります。</li>
+            <li>第6条第2項に基づき端末の所有権が申込者へ移転した後も、加入者が希望し所定の手続きを行うことで、ツナグ保証を継続利用することができます。</li>
+          </ol>
+        </section>
+
+        <section>
+          <h2 class="font-maru text-lg md:text-xl font-bold text-slate-800 bg-emerald-50/70 border-l-4 border-emerald-500 px-4 py-2 rounded-r-xl mb-4">
+            第10条（個人情報の取り扱いおよび捜査機関への協力）
+          </h2>
+          <ol class="list-decimal pl-6 space-y-2.5">
+            <li>当方は、申し込み時に取得した申込者の個人情報（氏名、住所、電話番号、本人確認書類情報、緊急連絡先等）を、本サービスの審査、契約管理、端末発送、保証対応、および未払い・規約違反発生時の端末回収・債権回収・法的措置の目的の範囲内で適切に取り扱います。</li>
+            <li>犯罪行為への利用の疑いがある場合や警察・裁判所等の公的機関から法令に基づく照会があった場合、当方は申込者の同意なく個人情報を開示・提供できるものとします。</li>
+          </ol>
+        </section>
+
+        <section>
+          <h2 class="font-maru text-lg md:text-xl font-bold text-slate-800 bg-emerald-50/70 border-l-4 border-emerald-500 px-4 py-2 rounded-r-xl mb-4">
+            第11条（規約の変更および準拠法・管轄裁判所）
+          </h2>
+          <ol class="list-decimal pl-6 space-y-2.5">
+            <li>当方は、必要に応じて本規約を変更できるものとし、変更後の規約は当方ウェブサイト（LP）上に掲示した時点から効力を生じます。</li>
+            <li>本規約の解釈および適用は日本法に準拠するものとし、本サービスに関して紛争が生じた場合は、当方の所在地を管轄する地方裁判所または簡易裁判所を第一審の専属的合意管轄裁判所とします。</li>
           </ol>
         </section>
 
       </div>
-      
-      <div class="mt-12 text-center">
-        <a href="index.html" class="inline-block bg-slate-200 hover:bg-slate-300 text-slate-700 px-8 py-3 rounded-full font-bold transition">トップページへ戻る</a>
+
+      <!-- 制定日・事業者名 -->
+      <div class="mt-12 pt-8 border-t border-slate-200 text-right text-xs md:text-sm text-slate-500 space-y-1">
+        <p>制定日：2026年11月29日</p>
+        <p class="font-bold text-slate-700">事業者名：Step Link</p>
       </div>
+
+      <!-- 戻るボタン -->
+      <div class="mt-10 text-center">
+        <a href="index.html" class="inline-flex items-center justify-center gap-2 grad-bg hover:opacity-95 text-white font-bold px-8 py-3.5 rounded-full text-sm transition shadow-md shadow-emerald-500/20">
+          <i class="fas fa-home"></i>
+          <span>トップページへ戻る</span>
+        </a>
+      </div>
+
     </div>
   </main>
+
+  <!-- フッター -->
+  <footer class="bg-slate-800 text-slate-300 py-12 text-xs">
+    <div class="max-w-6xl mx-auto px-4 flex flex-col md:flex-row justify-between items-center gap-6">
+      <div class="text-center md:text-left">
+        <div class="font-maru text-xl font-black text-white tracking-tight mb-1">Step<span class="text-emerald-400">Link</span></div>
+        <p class="text-slate-400">スマートフォンレンタルプログラム & ツナグ保証</p>
+      </div>
+      <div class="flex flex-wrap justify-center gap-6 text-slate-300 font-medium">
+        <a href="terms.html" class="hover:text-emerald-400 transition">利用規約</a>
+        <a href="privacy.html" class="hover:text-emerald-400 transition">プライバシーポリシー</a>
+        <a href="mailto:steplink.mobile@gmail.com" class="hover:text-emerald-400 transition">steplink.mobile@gmail.com</a>
+      </div>
+    </div>
+    <div class="max-w-6xl mx-auto px-4 mt-8 pt-8 border-t border-slate-700/80 text-center text-slate-400">
+      &copy; 2026 Step Link. All rights reserved.
+    </div>
+  </footer>
 
 </body>
 </html>
