@@ -3,12 +3,21 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Step Link | スマートフォン独自分割プログラム & ツナグ保証</title>
+  <title>Step Link | スマートフォンレンタル & ツナグ保証</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Zen+Maru+Gothic:wght@700;900&display=swap" rel="stylesheet">
   <style>
+    body {
+      font-family: 'Noto Sans JP', sans-serif;
+    }
+    .font-maru {
+      font-family: 'Zen Maru Gothic', sans-serif;
+    }
     .grad-text {
-      background: linear-gradient(135deg, #10b981 0%, #06b6d4 100%);
+      background: linear-gradient(135deg, #059669 0%, #0d9488 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
@@ -19,8 +28,8 @@
     /* スクロール連動アニメーション用の初期クラス */
     .reveal {
       opacity: 0;
-      transform: translateY(30px);
-      transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+      transform: translateY(24px);
+      transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1);
     }
     .reveal.active {
       opacity: 1;
@@ -29,11 +38,11 @@
 
     /* カードのホバー浮き上がりエフェクト */
     .card-hover {
-      transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     }
     .card-hover:hover {
-      transform: translateY(-6px);
-      box-shadow: 0 20px 30px -10px rgba(16, 185, 129, 0.15);
+      transform: translateY(-5px);
+      box-shadow: 0 20px 30px -10px rgba(16, 185, 129, 0.14);
     }
 
     /* ボタンの波紋風アクティブエフェクト */
@@ -48,166 +57,182 @@
     }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-800 font-sans leading-relaxed selection:bg-emerald-500 selection:text-white overflow-x-hidden">
+<body class="bg-[#faf9f6] text-slate-700 leading-relaxed selection:bg-emerald-500 selection:text-white overflow-x-hidden">
 
   <!-- ヘッダー -->
-  <header class="bg-white/90 backdrop-blur-md shadow-sm sticky top-0 z-50 border-b border-slate-100 transition-all duration-300">
+  <header class="bg-white/90 backdrop-blur-md shadow-sm sticky top-0 z-50 border-b border-emerald-100/80 transition-all duration-300">
     <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
       <a href="index.html" class="flex items-center gap-2 group">
-        <span class="text-2xl font-black text-slate-900 tracking-tight group-hover:text-emerald-600 transition">Step<span class="text-emerald-500">Link</span></span>
+        <span class="w-8 h-8 rounded-xl grad-bg text-white flex items-center justify-center font-maru font-black text-lg shadow-sm">S</span>
+        <span class="text-2xl font-maru font-black text-slate-800 tracking-tight group-hover:text-emerald-600 transition">Step<span class="text-emerald-500">Link</span></span>
       </a>
-      <div class="hidden md:flex items-center gap-6 text-sm font-semibold text-slate-600">
+      <div class="hidden md:flex items-center gap-6 text-sm font-bold text-slate-600">
         <a href="#highlights" class="hover:text-emerald-600 transition">おすすめ端末</a>
         <a href="#pricelist" class="hover:text-emerald-600 transition">全機種料金表</a>
-        <a href="#plans" class="hover:text-emerald-600 transition">審査システム</a>
         <a href="#warranty" class="hover:text-emerald-600 transition">ツナグ保証</a>
+        <a href="#flow" class="hover:text-emerald-600 transition">ご利用の流れ</a>
       </div>
       <div class="flex items-center gap-3">
         <a href="https://lin.ee/oBMLe1qp" target="_blank" rel="noopener noreferrer" class="hidden md:flex items-center gap-1.5 text-slate-600 hover:text-[#06C755] font-bold text-sm transition">
-          <i class="fab fa-line text-lg"></i> 相談する
+          <i class="fab fa-line text-xl text-[#06C755]"></i> LINE相談
         </a>
-        <a href="apply.html" class="grad-bg hover:opacity-90 text-white px-5 py-2.5 rounded-full text-xs md:text-sm font-bold transition shadow-sm flex items-center gap-2 btn-bounce">
-          <span>WEBお申し込み</span>
+        <a href="apply.html" class="grad-bg hover:opacity-95 text-white px-5 py-2.5 rounded-full text-xs md:text-sm font-bold transition shadow-md shadow-emerald-500/20 flex items-center gap-2 btn-bounce">
+          <span>WEB仮申し込み</span>
         </a>
       </div>
     </div>
   </header>
 
-  <!-- ヒーローセクション -->
-  <section class="bg-gradient-to-b from-slate-900 via-slate-800 to-slate-900 text-white pt-24 pb-28 px-4 relative overflow-hidden">
-    <!-- 背景の装飾グロー効果 -->
-    <div class="absolute -top-40 -left-40 w-96 h-96 bg-emerald-500/20 rounded-full blur-3xl pointer-events-none"></div>
-    <div class="absolute top-1/2 -right-40 w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"></div>
+  <!-- ヒーローセクション（明るく親しみやすいデザインへ刷新） -->
+  <section class="bg-gradient-to-b from-emerald-50/90 via-[#f2faf6] to-[#faf9f6] pt-16 pb-20 md:pt-24 md:pb-24 px-4 relative overflow-hidden">
+    <!-- 背景のやわらかい装飾 -->
+    <div class="absolute -top-24 -left-24 w-80 h-80 bg-emerald-200/40 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute top-1/3 -right-24 w-80 h-80 bg-amber-100/60 rounded-full blur-3xl pointer-events-none"></div>
 
     <div class="max-w-4xl mx-auto text-center relative z-10">
-      <div class="inline-flex items-center gap-2 bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs md:text-sm font-semibold px-4 py-2 rounded-full mb-6 animate-pulse">
-        <i class="fas fa-check-circle"></i> 独自の柔軟なスマート審査 / 5〜6ヶ月の短期完済プログラム
+      <div class="inline-flex items-center gap-2 bg-white border border-emerald-200 text-emerald-700 text-xs md:text-sm font-bold px-4 py-2 rounded-full mb-6 shadow-sm">
+        <i class="fas fa-sparkles text-amber-500"></i> クレジットカード不要・独自審査 / 5〜6ヶ月の短期レンタル
       </div>
-      <h1 class="text-3xl md:text-6xl font-black mb-6 leading-tight tracking-tight">
+      <h1 class="font-maru text-3xl md:text-5xl font-black text-slate-800 mb-6 leading-tight tracking-tight">
         これからのあなたを応援。<br>
-        <span class="grad-text">新しい選択肢</span>で。
+        <span class="grad-text">無理なく持てる新しいスマホ</span>を。
       </h1>
-      <p class="text-slate-300 text-base md:text-lg mb-10 max-w-2xl mx-auto">
-        長期ローンの負担をなくし、半年以内で完済できる安心の自社分割プログラム。<br>
-        手厚い「ツナグ保証」付きで、もしもの時も全力でサポートします。
+      <p class="text-slate-600 text-base md:text-lg mb-8 max-w-2xl mx-auto leading-relaxed">
+        長期ローンの負担をなくし、半年以内で完了できる安心のスマホレンタルプログラム。<br class="hidden sm:inline">
+        期間満了後は<strong>そのまま端末の所有権をプレゼント</strong>いたします。
       </p>
+
+      <!-- 3つの安心バッジ -->
+      <div class="flex flex-wrap justify-center gap-2.5 md:gap-4 mb-10 text-xs md:text-sm font-bold text-slate-700">
+        <span class="bg-white px-4 py-2 rounded-2xl shadow-sm border border-slate-100 flex items-center gap-1.5">
+          <i class="fas fa-check-circle text-emerald-500"></i> 銀行振込でOK
+        </span>
+        <span class="bg-white px-4 py-2 rounded-2xl shadow-sm border border-slate-100 flex items-center gap-1.5">
+          <i class="fas fa-gift text-amber-500"></i> 満了後は自分のものに
+        </span>
+        <span class="bg-white px-4 py-2 rounded-2xl shadow-sm border border-slate-100 flex items-center gap-1.5">
+          <i class="fas fa-shield-alt text-teal-500"></i> 選べる「ツナグ保証」
+        </span>
+      </div>
       
       <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-        <a href="apply.html" class="w-full sm:w-auto bg-emerald-500 hover:bg-emerald-600 text-white text-base md:text-lg font-bold px-8 py-4 rounded-full shadow-lg transition flex items-center justify-center gap-2 btn-bounce">
+        <a href="apply.html" class="w-full sm:w-auto grad-bg hover:opacity-95 text-white text-base md:text-lg font-bold px-9 py-4 rounded-full shadow-lg shadow-emerald-500/25 transition flex items-center justify-center gap-2 btn-bounce">
           <i class="fas fa-edit"></i>
-          <span>WEBから審査を申し込む</span>
+          <span>WEBから仮申し込みする（無料）</span>
         </a>
-        <a href="https://lin.ee/oBMLe1qp" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto bg-slate-800/80 border border-slate-600 hover:bg-[#06C755] hover:border-[#06C755] text-white text-base font-bold px-8 py-4 rounded-full transition flex items-center justify-center gap-2 btn-bounce">
-          <i class="fab fa-line text-xl"></i>
-          <span>まずはLINEで相談する</span>
+        <a href="https://lin.ee/oBMLe1qp" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto bg-white border-2 border-[#06C755] text-[#059669] hover:bg-[#06C755] hover:text-white text-base font-bold px-8 py-4 rounded-full shadow-sm transition flex items-center justify-center gap-2 btn-bounce">
+          <i class="fab fa-line text-2xl"></i>
+          <span>まずはLINEで気軽に相談</span>
         </a>
       </div>
+      <p class="text-xs text-slate-500 mt-4">※仮申し込みの段階では費用は一切かかりません。まずはお気軽にお試しください。</p>
     </div>
   </section>
 
   <!-- 注目のピックアップ 3モデルセクション -->
-  <section id="highlights" class="py-20 px-4 bg-slate-100/70">
+  <section id="highlights" class="py-16 md:py-20 px-4">
     <div class="max-w-6xl mx-auto">
       <div class="text-center mb-14 reveal">
-        <h2 class="text-2xl md:text-4xl font-black text-slate-900 mb-2">おすすめの厳選ピックアップ機種</h2>
+        <span class="text-emerald-600 font-bold text-xs tracking-wider uppercase block mb-1">PICK UP</span>
+        <h2 class="font-maru text-2xl md:text-4xl font-black text-slate-800 mb-3">おすすめの厳選ピックアップ機種</h2>
         <p class="text-slate-600 text-sm md:text-base">お客様のご予算や目的に合わせて選べる、特に人気の3モデルです。</p>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
         
         <!-- ① 最安機種: iPhone 11 -->
-        <div class="bg-white rounded-3xl p-8 shadow-sm border border-slate-200 flex flex-col justify-between card-hover reveal">
+        <div class="bg-white rounded-3xl p-8 shadow-sm border border-slate-200/80 flex flex-col justify-between card-hover reveal">
           <div>
-            <div class="inline-block bg-slate-200 text-slate-800 text-xs font-bold px-3 py-1 rounded-full mb-4">最安・エントリー</div>
-            <h3 class="text-2xl font-black text-slate-900 mb-1">iPhone 11</h3>
+            <div class="inline-block bg-slate-100 text-slate-700 text-xs font-bold px-3.5 py-1 rounded-full mb-4">最安・エントリー</div>
+            <h3 class="font-maru text-2xl font-black text-slate-800 mb-1">iPhone 11</h3>
             <p class="text-xs text-slate-500 mb-6">初期費用を抑えてまずは持ちたい方に</p>
 
-            <div class="bg-slate-50 p-5 rounded-2xl border border-slate-100 mb-6 space-y-3 text-xs">
-              <div class="flex justify-between items-center pb-2 border-b border-slate-200">
-                <span class="text-slate-500 font-bold">販売価格</span>
-                <span class="font-black text-slate-900 text-sm">¥36,000</span>
+            <div class="bg-[#f8faf9] p-5 rounded-2xl border border-slate-100 mb-6 space-y-3 text-xs">
+              <div class="flex justify-between items-center pb-2 border-b border-slate-200/70">
+                <span class="text-slate-500 font-bold">お支払総額</span>
+                <span class="font-black text-slate-800 text-sm">¥36,000</span>
               </div>
-              <div class="flex justify-between items-center pb-2 border-b border-slate-200">
-                <span class="text-slate-500 font-bold">初回頭金</span>
-                <span class="font-black text-slate-900 text-sm">¥6,000</span>
+              <div class="flex justify-between items-center pb-2 border-b border-slate-200/70">
+                <span class="text-slate-500 font-bold">初回費用</span>
+                <span class="font-black text-slate-800 text-sm">¥6,000</span>
               </div>
-              <div class="flex justify-between items-center pb-2 border-b border-slate-200">
-                <span class="text-slate-500 font-bold">月々のお支払い</span>
-                <span class="font-black text-emerald-600 text-sm">¥5,000 <span class="text-[10px] font-normal text-slate-500">× 6回</span></span>
+              <div class="flex justify-between items-center pb-2 border-b border-slate-200/70">
+                <span class="text-slate-500 font-bold">月額レンタル料</span>
+                <span class="font-black text-emerald-600 text-sm">¥5,000 <span class="text-[11px] font-normal text-slate-500">× 6回</span></span>
               </div>
               <div class="flex justify-between items-center">
                 <span class="text-slate-500 font-bold">審査ランク目安</span>
-                <span class="px-2 py-0.5 bg-slate-100 font-bold text-slate-600 rounded text-xs">ランク C</span>
+                <span class="px-2.5 py-0.5 bg-slate-200/70 font-bold text-slate-700 rounded-md text-xs">ランク C</span>
               </div>
             </div>
           </div>
-          <a href="apply.html" class="w-full text-center bg-slate-900 hover:bg-emerald-600 text-white font-bold py-3.5 rounded-xl text-sm transition btn-bounce">
-            この機種で申し込む
+          <a href="apply.html" class="w-full text-center bg-slate-800 hover:bg-emerald-600 text-white font-bold py-3.5 rounded-2xl text-sm transition btn-bounce">
+            この機種で仮申し込み
           </a>
         </div>
 
         <!-- ② イチオシ: iPhone 13 -->
-        <div class="bg-white rounded-3xl p-8 shadow-xl border-2 border-emerald-500 flex flex-col justify-between card-hover reveal relative transform md:-translate-y-3">
-          <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-emerald-500 text-white text-xs font-bold px-6 py-1.5 rounded-full shadow-md whitespace-nowrap">
-            圧倒的イチオシ！迷ったらコレ
+        <div class="bg-white rounded-3xl p-8 shadow-xl shadow-emerald-900/5 border-2 border-emerald-500 flex flex-col justify-between card-hover reveal relative transform md:-translate-y-3">
+          <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-gradient-to-r from-emerald-500 to-teal-500 text-white text-xs font-bold px-6 py-1.5 rounded-full shadow-md whitespace-nowrap">
+            ✨ 圧倒的イチオシ！迷ったらコレ
           </div>
           <div class="pt-2">
-            <div class="inline-block bg-emerald-100 text-emerald-800 text-xs font-bold px-3 py-1 rounded-full mb-4">大人気バランス機</div>
-            <h3 class="text-2xl font-black text-slate-900 mb-1">iPhone 13</h3>
+            <div class="inline-block bg-emerald-100 text-emerald-800 text-xs font-bold px-3.5 py-1 rounded-full mb-4">大人気バランス機</div>
+            <h3 class="font-maru text-2xl font-black text-slate-800 mb-1">iPhone 13</h3>
             <p class="text-xs text-slate-500 mb-6">高性能カメラ & 5G対応の王道モデル</p>
 
-            <div class="bg-slate-50 p-5 rounded-2xl border border-slate-100 mb-6 space-y-3 text-xs">
-              <div class="flex justify-between items-center pb-2 border-b border-slate-200">
-                <span class="text-slate-500 font-bold">販売価格</span>
-                <span class="font-black text-slate-900 text-sm">¥72,000</span>
+            <div class="bg-emerald-50/50 p-5 rounded-2xl border border-emerald-100 mb-6 space-y-3 text-xs">
+              <div class="flex justify-between items-center pb-2 border-b border-emerald-100">
+                <span class="text-slate-600 font-bold">お支払総額</span>
+                <span class="font-black text-slate-800 text-sm">¥72,000</span>
               </div>
-              <div class="flex justify-between items-center pb-2 border-b border-slate-200">
-                <span class="text-slate-500 font-bold">初回頭金</span>
-                <span class="font-black text-slate-900 text-sm">¥12,000</span>
+              <div class="flex justify-between items-center pb-2 border-b border-emerald-100">
+                <span class="text-slate-600 font-bold">初回費用</span>
+                <span class="font-black text-slate-800 text-sm">¥12,000</span>
               </div>
-              <div class="flex justify-between items-center pb-2 border-b border-slate-200">
-                <span class="text-slate-500 font-bold">月々のお支払い</span>
-                <span class="font-black text-emerald-600 text-sm">¥12,000 <span class="text-[10px] font-normal text-slate-500">× 5回</span></span>
+              <div class="flex justify-between items-center pb-2 border-b border-emerald-100">
+                <span class="text-slate-600 font-bold">月額レンタル料</span>
+                <span class="font-black text-emerald-600 text-sm">¥12,000 <span class="text-[11px] font-normal text-slate-500">× 5回</span></span>
               </div>
               <div class="flex justify-between items-center">
-                <span class="text-slate-500 font-bold">審査ランク目安</span>
-                <span class="px-2 py-0.5 bg-emerald-100 font-bold text-emerald-700 rounded text-xs">ランク A</span>
+                <span class="text-slate-600 font-bold">審査ランク目安</span>
+                <span class="px-2.5 py-0.5 bg-emerald-100 font-bold text-emerald-700 rounded-md text-xs">ランク A</span>
               </div>
             </div>
           </div>
-          <a href="apply.html" class="w-full text-center grad-bg hover:opacity-90 text-white font-bold py-3.5 rounded-xl text-sm transition shadow-sm btn-bounce">
-            この機種で申し込む
+          <a href="apply.html" class="w-full text-center grad-bg hover:opacity-95 text-white font-bold py-3.5 rounded-2xl text-sm transition shadow-md shadow-emerald-500/20 btn-bounce">
+            この機種で仮申し込み
           </a>
         </div>
 
         <!-- ③ iPhone 14 -->
-        <div class="bg-white rounded-3xl p-8 shadow-sm border border-slate-200 flex flex-col justify-between card-hover reveal">
+        <div class="bg-white rounded-3xl p-8 shadow-sm border border-slate-200/80 flex flex-col justify-between card-hover reveal">
           <div>
-            <div class="inline-block bg-cyan-100 text-cyan-800 text-xs font-bold px-3 py-1 rounded-full mb-4">高スペック安定</div>
-            <h3 class="text-2xl font-black text-slate-900 mb-1">iPhone 14</h3>
+            <div class="inline-block bg-teal-50 text-teal-700 text-xs font-bold px-3.5 py-1 rounded-full mb-4">高スペック安定</div>
+            <h3 class="font-maru text-2xl font-black text-slate-800 mb-1">iPhone 14</h3>
             <p class="text-xs text-slate-500 mb-6">より長く快適に使える高性能モデル</p>
 
-            <div class="bg-slate-50 p-5 rounded-2xl border border-slate-100 mb-6 space-y-3 text-xs">
-              <div class="flex justify-between items-center pb-2 border-b border-slate-200">
-                <span class="text-slate-500 font-bold">販売価格</span>
-                <span class="font-black text-slate-900 text-sm">¥100,000</span>
+            <div class="bg-[#f8faf9] p-5 rounded-2xl border border-slate-100 mb-6 space-y-3 text-xs">
+              <div class="flex justify-between items-center pb-2 border-b border-slate-200/70">
+                <span class="text-slate-500 font-bold">お支払総額</span>
+                <span class="font-black text-slate-800 text-sm">¥100,000</span>
               </div>
-              <div class="flex justify-between items-center pb-2 border-b border-slate-200">
-                <span class="text-slate-500 font-bold">初回頭金</span>
-                <span class="font-black text-slate-900 text-sm">¥20,000</span>
+              <div class="flex justify-between items-center pb-2 border-b border-slate-200/70">
+                <span class="text-slate-500 font-bold">初回費用</span>
+                <span class="font-black text-slate-800 text-sm">¥20,000</span>
               </div>
-              <div class="flex justify-between items-center pb-2 border-b border-slate-200">
-                <span class="text-slate-500 font-bold">月々のお支払い</span>
-                <span class="font-black text-emerald-600 text-sm">¥16,000 <span class="text-[10px] font-normal text-slate-500">× 5回</span></span>
+              <div class="flex justify-between items-center pb-2 border-b border-slate-200/70">
+                <span class="text-slate-500 font-bold">月額レンタル料</span>
+                <span class="font-black text-emerald-600 text-sm">¥16,000 <span class="text-[11px] font-normal text-slate-500">× 5回</span></span>
               </div>
               <div class="flex justify-between items-center">
                 <span class="text-slate-500 font-bold">審査ランク目安</span>
-                <span class="px-2 py-0.5 bg-emerald-100 font-bold text-emerald-700 rounded text-xs">ランク A</span>
+                <span class="px-2.5 py-0.5 bg-emerald-100 font-bold text-emerald-700 rounded-md text-xs">ランク A</span>
               </div>
             </div>
           </div>
-          <a href="apply.html" class="w-full text-center bg-slate-900 hover:bg-emerald-600 text-white font-bold py-3.5 rounded-xl text-sm transition btn-bounce">
-            この機種で申し込む
+          <a href="apply.html" class="w-full text-center bg-slate-800 hover:bg-emerald-600 text-white font-bold py-3.5 rounded-2xl text-sm transition btn-bounce">
+            この機種で仮申し込み
           </a>
         </div>
 
@@ -216,236 +241,236 @@
   </section>
 
   <!-- 全機種料金表セクション -->
-  <section id="pricelist" class="py-20 px-4 bg-white border-t border-slate-200">
+  <section id="pricelist" class="py-16 md:py-20 px-4 bg-white border-y border-slate-100">
     <div class="max-w-6xl mx-auto reveal">
-      <div class="text-center mb-16">
-        <h2 class="text-2xl md:text-4xl font-black text-slate-900 mb-3">全取り扱い機種 料金・分割プラン一覧</h2>
-        <p class="text-slate-600 text-sm md:text-base">iPhone 11からハイエンドProモデルまでの販売価格と分割プランの一覧です。</p>
+      <div class="text-center mb-12">
+        <span class="text-emerald-600 font-bold text-xs tracking-wider uppercase block mb-1">PRICE LIST</span>
+        <h2 class="font-maru text-2xl md:text-4xl font-black text-slate-800 mb-3">全取り扱い機種 料金・レンタルプラン一覧</h2>
+        <p class="text-slate-600 text-sm md:text-base">iPhone 11からハイエンドProモデルまでの料金プラン一覧です（満了後に所有権移転）。</p>
       </div>
 
-      <div class="overflow-x-auto shadow-sm rounded-2xl border border-slate-200">
+      <div class="overflow-x-auto shadow-sm rounded-3xl border border-slate-200/80">
         <table class="w-full text-left border-collapse text-sm">
           <thead>
-            <tr class="bg-slate-900 text-white text-xs uppercase tracking-wider">
+            <tr class="bg-emerald-800 text-white text-xs tracking-wider">
               <th class="p-4">機種</th>
-              <th class="p-4">販売価格</th>
-              <th class="p-4">初回頭金</th>
-              <th class="p-4">月々分割額</th>
+              <th class="p-4">初回費用</th>
+              <th class="p-4">月額レンタル料</th>
               <th class="p-4">回数</th>
-              <th class="p-4">支払総額</th>
+              <th class="p-4">満了時お支払総額</th>
               <th class="p-4">審査目安</th>
-              <th class="p-4 text-center">お申し込み</th>
+              <th class="p-4 text-center">仮申し込み</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-slate-100 text-slate-700 bg-white">
-            <tr class="hover:bg-slate-50 transition">
-              <td class="p-4 font-bold text-slate-900">iPhone 11 <span class="text-[10px] bg-slate-200 text-slate-700 px-2 py-0.5 rounded-full ml-1">最安</span></td>
-              <td class="p-4 font-semibold">¥36,000</td>
+            <tr class="hover:bg-emerald-50/30 transition">
+              <td class="p-4 font-bold text-slate-800">iPhone 11 <span class="text-[10px] bg-slate-200 text-slate-700 px-2 py-0.5 rounded-full ml-1">最安</span></td>
               <td class="p-4">¥6,000</td>
               <td class="p-4 text-emerald-600 font-bold">¥5,000</td>
               <td class="p-4">6回</td>
               <td class="p-4 font-semibold">¥36,000</td>
               <td class="p-4"><span class="px-2 py-0.5 bg-slate-100 font-bold text-slate-600 rounded text-xs">C</span></td>
-              <td class="p-4 text-center"><a href="apply.html" class="inline-block bg-slate-900 hover:bg-emerald-600 text-white font-bold text-xs px-3 py-2 rounded-lg transition">選択</a></td>
+              <td class="p-4 text-center"><a href="apply.html" class="inline-block bg-slate-800 hover:bg-emerald-600 text-white font-bold text-xs px-3.5 py-2 rounded-xl transition">選択</a></td>
             </tr>
-            <tr class="hover:bg-slate-50 transition">
-              <td class="p-4 font-bold text-slate-900">iPhone 12</td>
-              <td class="p-4 font-semibold">¥60,000</td>
+            <tr class="hover:bg-emerald-50/30 transition">
+              <td class="p-4 font-bold text-slate-800">iPhone 12</td>
               <td class="p-4">¥10,000</td>
               <td class="p-4 text-emerald-600 font-bold">¥10,000</td>
               <td class="p-4">5回</td>
               <td class="p-4 font-semibold">¥60,000</td>
               <td class="p-4"><span class="px-2 py-0.5 bg-blue-50 font-bold text-blue-600 rounded text-xs">B/C</span></td>
-              <td class="p-4 text-center"><a href="apply.html" class="inline-block bg-slate-900 hover:bg-emerald-600 text-white font-bold text-xs px-3 py-2 rounded-lg transition">選択</a></td>
+              <td class="p-4 text-center"><a href="apply.html" class="inline-block bg-slate-800 hover:bg-emerald-600 text-white font-bold text-xs px-3.5 py-2 rounded-xl transition">選択</a></td>
             </tr>
-            <tr class="hover:bg-slate-50 transition">
-              <td class="p-4 font-bold text-slate-900">iPhone 12 Pro</td>
-              <td class="p-4 font-semibold">¥75,000</td>
+            <tr class="hover:bg-emerald-50/30 transition">
+              <td class="p-4 font-bold text-slate-800">iPhone 12 Pro</td>
               <td class="p-4">¥15,000</td>
               <td class="p-4 text-emerald-600 font-bold">¥12,000</td>
               <td class="p-4">5回</td>
               <td class="p-4 font-semibold">¥75,000</td>
               <td class="p-4"><span class="px-2 py-0.5 bg-blue-50 font-bold text-blue-600 rounded text-xs">B</span></td>
-              <td class="p-4 text-center"><a href="apply.html" class="inline-block bg-slate-900 hover:bg-emerald-600 text-white font-bold text-xs px-3 py-2 rounded-lg transition">選択</a></td>
+              <td class="p-4 text-center"><a href="apply.html" class="inline-block bg-slate-800 hover:bg-emerald-600 text-white font-bold text-xs px-3.5 py-2 rounded-xl transition">選択</a></td>
             </tr>
-            <tr class="bg-emerald-50/50 hover:bg-emerald-50 transition">
-              <td class="p-4 font-bold text-slate-900">iPhone 13 <span class="text-[10px] bg-emerald-500 text-white px-2 py-0.5 rounded-full ml-1">イチオシ</span></td>
-              <td class="p-4 font-semibold">¥72,000</td>
+            <tr class="bg-emerald-50/70 hover:bg-emerald-50 transition">
+              <td class="p-4 font-bold text-slate-800">iPhone 13 <span class="text-[10px] bg-emerald-500 text-white px-2 py-0.5 rounded-full ml-1">イチオシ</span></td>
               <td class="p-4">¥12,000</td>
               <td class="p-4 text-emerald-600 font-bold">¥12,000</td>
               <td class="p-4">5回</td>
               <td class="p-4 font-semibold">¥72,000</td>
               <td class="p-4"><span class="px-2 py-0.5 bg-emerald-100 font-bold text-emerald-700 rounded text-xs">A</span></td>
-              <td class="p-4 text-center"><a href="apply.html" class="inline-block grad-bg hover:opacity-90 text-white font-bold text-xs px-3 py-2 rounded-lg transition shadow-sm">選択</a></td>
+              <td class="p-4 text-center"><a href="apply.html" class="inline-block grad-bg hover:opacity-90 text-white font-bold text-xs px-3.5 py-2 rounded-xl transition shadow-sm">選択</a></td>
             </tr>
-            <tr class="hover:bg-slate-50 transition">
-              <td class="p-4 font-bold text-slate-900">iPhone 13 Pro</td>
-              <td class="p-4 font-semibold">¥100,000</td>
+            <tr class="hover:bg-emerald-50/30 transition">
+              <td class="p-4 font-bold text-slate-800">iPhone 13 Pro</td>
               <td class="p-4">¥20,000</td>
               <td class="p-4 text-emerald-600 font-bold">¥16,000</td>
               <td class="p-4">5回</td>
               <td class="p-4 font-semibold">¥100,000</td>
               <td class="p-4"><span class="px-2 py-0.5 bg-emerald-100 font-bold text-emerald-700 rounded text-xs">A</span></td>
-              <td class="p-4 text-center"><a href="apply.html" class="inline-block bg-slate-900 hover:bg-emerald-600 text-white font-bold text-xs px-3 py-2 rounded-lg transition">選択</a></td>
+              <td class="p-4 text-center"><a href="apply.html" class="inline-block bg-slate-800 hover:bg-emerald-600 text-white font-bold text-xs px-3.5 py-2 rounded-xl transition">選択</a></td>
             </tr>
-            <tr class="hover:bg-slate-50 transition">
-              <td class="p-4 font-bold text-slate-900">iPhone 13 Pro Max</td>
-              <td class="p-4 font-semibold">¥115,000</td>
+            <tr class="hover:bg-emerald-50/30 transition">
+              <td class="p-4 font-bold text-slate-800">iPhone 13 Pro Max</td>
               <td class="p-4">¥25,000</td>
               <td class="p-4 text-emerald-600 font-bold">¥18,000</td>
               <td class="p-4">5回</td>
               <td class="p-4 font-semibold">¥115,000</td>
               <td class="p-4"><span class="px-2 py-0.5 bg-emerald-100 font-bold text-emerald-700 rounded text-xs">A</span></td>
-              <td class="p-4 text-center"><a href="apply.html" class="inline-block bg-slate-900 hover:bg-emerald-600 text-white font-bold text-xs px-3 py-2 rounded-lg transition">選択</a></td>
+              <td class="p-4 text-center"><a href="apply.html" class="inline-block bg-slate-800 hover:bg-emerald-600 text-white font-bold text-xs px-3.5 py-2 rounded-xl transition">選択</a></td>
             </tr>
-            <tr class="hover:bg-slate-50 transition">
-              <td class="p-4 font-bold text-slate-900">iPhone 14 <span class="text-[10px] bg-cyan-100 text-cyan-800 px-2 py-0.5 rounded-full ml-1">人気</span></td>
-              <td class="p-4 font-semibold">¥100,000</td>
+            <tr class="hover:bg-emerald-50/30 transition">
+              <td class="p-4 font-bold text-slate-800">iPhone 14 <span class="text-[10px] bg-teal-100 text-teal-800 px-2 py-0.5 rounded-full ml-1">人気</span></td>
               <td class="p-4">¥20,000</td>
               <td class="p-4 text-emerald-600 font-bold">¥16,000</td>
               <td class="p-4">5回</td>
               <td class="p-4 font-semibold">¥100,000</td>
               <td class="p-4"><span class="px-2 py-0.5 bg-emerald-100 font-bold text-emerald-700 rounded text-xs">A</span></td>
-              <td class="p-4 text-center"><a href="apply.html" class="inline-block bg-slate-900 hover:bg-emerald-600 text-white font-bold text-xs px-3 py-2 rounded-lg transition">選択</a></td>
+              <td class="p-4 text-center"><a href="apply.html" class="inline-block bg-slate-800 hover:bg-emerald-600 text-white font-bold text-xs px-3.5 py-2 rounded-xl transition">選択</a></td>
             </tr>
-            <tr class="hover:bg-slate-50 transition">
-              <td class="p-4 font-bold text-slate-900">iPhone 14 Plus</td>
-              <td class="p-4 font-semibold">¥115,000</td>
+            <tr class="hover:bg-emerald-50/30 transition">
+              <td class="p-4 font-bold text-slate-800">iPhone 14 Plus</td>
               <td class="p-4">¥25,000</td>
               <td class="p-4 text-emerald-600 font-bold">¥18,000</td>
               <td class="p-4">5回</td>
               <td class="p-4 font-semibold">¥115,000</td>
               <td class="p-4"><span class="px-2 py-0.5 bg-emerald-100 font-bold text-emerald-700 rounded text-xs">A</span></td>
-              <td class="p-4 text-center"><a href="apply.html" class="inline-block bg-slate-900 hover:bg-emerald-600 text-white font-bold text-xs px-3 py-2 rounded-lg transition">選択</a></td>
+              <td class="p-4 text-center"><a href="apply.html" class="inline-block bg-slate-800 hover:bg-emerald-600 text-white font-bold text-xs px-3.5 py-2 rounded-xl transition">選択</a></td>
             </tr>
-            <tr class="hover:bg-slate-50 transition">
-              <td class="p-4 font-bold text-slate-900">iPhone 14 Pro</td>
-              <td class="p-4 font-semibold">¥135,000</td>
+            <tr class="hover:bg-emerald-50/30 transition">
+              <td class="p-4 font-bold text-slate-800">iPhone 14 Pro</td>
               <td class="p-4">¥35,000</td>
               <td class="p-4 text-emerald-600 font-bold">¥20,000</td>
               <td class="p-4">5回</td>
               <td class="p-4 font-semibold">¥135,000</td>
               <td class="p-4"><span class="px-2 py-0.5 bg-amber-100 font-bold text-amber-700 rounded text-xs">S</span></td>
-              <td class="p-4 text-center"><a href="apply.html" class="inline-block bg-slate-900 hover:bg-emerald-600 text-white font-bold text-xs px-3 py-2 rounded-lg transition">選択</a></td>
+              <td class="p-4 text-center"><a href="apply.html" class="inline-block bg-slate-800 hover:bg-emerald-600 text-white font-bold text-xs px-3.5 py-2 rounded-xl transition">選択</a></td>
             </tr>
-            <tr class="hover:bg-slate-50 transition">
-              <td class="p-4 font-bold text-slate-900">iPhone 14 Pro Max</td>
-              <td class="p-4 font-semibold">¥155,000</td>
+            <tr class="hover:bg-emerald-50/30 transition">
+              <td class="p-4 font-bold text-slate-800">iPhone 14 Pro Max</td>
               <td class="p-4">¥45,000</td>
               <td class="p-4 text-emerald-600 font-bold">¥22,000</td>
               <td class="p-4">5回</td>
               <td class="p-4 font-semibold">¥155,000</td>
               <td class="p-4"><span class="px-2 py-0.5 bg-amber-100 font-bold text-amber-700 rounded text-xs">S</span></td>
-              <td class="p-4 text-center"><a href="apply.html" class="inline-block bg-slate-900 hover:bg-emerald-600 text-white font-bold text-xs px-3 py-2 rounded-lg transition">選択</a></td>
+              <td class="p-4 text-center"><a href="apply.html" class="inline-block bg-slate-800 hover:bg-emerald-600 text-white font-bold text-xs px-3.5 py-2 rounded-xl transition">選択</a></td>
             </tr>
-            <tr class="hover:bg-slate-50 transition">
-              <td class="p-4 font-bold text-slate-900">iPhone 15</td>
-              <td class="p-4 font-semibold">¥135,000</td>
+            <tr class="hover:bg-emerald-50/30 transition">
+              <td class="p-4 font-bold text-slate-800">iPhone 15</td>
               <td class="p-4">¥35,000</td>
               <td class="p-4 text-emerald-600 font-bold">¥20,000</td>
               <td class="p-4">5回</td>
               <td class="p-4 font-semibold">¥135,000</td>
               <td class="p-4"><span class="px-2 py-0.5 bg-amber-100 font-bold text-amber-700 rounded text-xs">S</span></td>
-              <td class="p-4 text-center"><a href="apply.html" class="inline-block bg-slate-900 hover:bg-emerald-600 text-white font-bold text-xs px-3 py-2 rounded-lg transition">選択</a></td>
+              <td class="p-4 text-center"><a href="apply.html" class="inline-block bg-slate-800 hover:bg-emerald-600 text-white font-bold text-xs px-3.5 py-2 rounded-xl transition">選択</a></td>
             </tr>
-            <tr class="hover:bg-slate-50 transition">
-              <td class="p-4 font-bold text-slate-900">iPhone 15 Pro</td>
-              <td class="p-4 font-semibold">¥175,000</td>
+            <tr class="hover:bg-emerald-50/30 transition">
+              <td class="p-4 font-bold text-slate-800">iPhone 15 Pro</td>
               <td class="p-4">¥50,000</td>
               <td class="p-4 text-emerald-600 font-bold">¥25,000</td>
               <td class="p-4">5回</td>
               <td class="p-4 font-semibold">¥175,000</td>
               <td class="p-4"><span class="px-2 py-0.5 bg-amber-100 font-bold text-amber-700 rounded text-xs">S</span></td>
-              <td class="p-4 text-center"><a href="apply.html" class="inline-block bg-slate-900 hover:bg-emerald-600 text-white font-bold text-xs px-3 py-2 rounded-lg transition">選択</a></td>
+              <td class="p-4 text-center"><a href="apply.html" class="inline-block bg-slate-800 hover:bg-emerald-600 text-white font-bold text-xs px-3.5 py-2 rounded-xl transition">選択</a></td>
             </tr>
-            <tr class="hover:bg-slate-50 transition">
-              <td class="p-4 font-bold text-slate-900">iPhone 15 Pro Max</td>
-              <td class="p-4 font-semibold">¥205,000</td>
+            <tr class="hover:bg-emerald-50/30 transition">
+              <td class="p-4 font-bold text-slate-800">iPhone 15 Pro Max</td>
               <td class="p-4">¥65,000</td>
               <td class="p-4 text-emerald-600 font-bold">¥28,000</td>
               <td class="p-4">5回</td>
               <td class="p-4 font-semibold">¥205,000</td>
               <td class="p-4"><span class="px-2 py-0.5 bg-amber-100 font-bold text-amber-700 rounded text-xs">S</span></td>
-              <td class="p-4 text-center"><a href="apply.html" class="inline-block bg-slate-900 hover:bg-emerald-600 text-white font-bold text-xs px-3 py-2 rounded-lg transition">選択</a></td>
+              <td class="p-4 text-center"><a href="apply.html" class="inline-block bg-slate-800 hover:bg-emerald-600 text-white font-bold text-xs px-3.5 py-2 rounded-xl transition">選択</a></td>
             </tr>
           </tbody>
         </table>
       </div>
+      <p class="text-xs text-slate-500 mt-4 text-right">※上記以外の機種（Google Pixelシリーズ等）も個別にお見積り可能です。お気軽にLINEでご相談ください。</p>
     </div>
   </section>
 
-  <!-- ツナグ保証プログラム セクション -->
-  <section id="warranty" class="py-20 px-4 bg-slate-900 text-white">
+  <!-- ツナグ保証プログラム セクション（明るく安心感のあるデザインへ変更） -->
+  <section id="warranty" class="py-16 md:py-20 px-4 bg-[#f0f7f4]">
     <div class="max-w-5xl mx-auto reveal">
-      <div class="text-center mb-16">
-        <div class="inline-block bg-emerald-500/20 text-emerald-400 text-xs font-bold px-4 py-1 rounded-full mb-3">安心のデバイス補償</div>
-        <h2 class="text-3xl font-black mb-4">ずっと寄り添う保守体制「ツナグ保証」</h2>
-        <p class="text-slate-400 text-sm md:text-base max-w-2xl mx-auto">
-          分割期間中の自然故障や落下破損から端末を守る専用プログラムです。
+      <div class="text-center mb-12">
+        <div class="inline-block bg-white border border-emerald-200 text-emerald-700 text-xs font-bold px-4 py-1.5 rounded-full mb-3 shadow-sm">
+          ご希望者様向け・任意オプション
+        </div>
+        <h2 class="font-maru text-2xl md:text-4xl font-black text-slate-800 mb-4">ずっと寄り添う保守体制「ツナグ保証」</h2>
+        <p class="text-slate-600 text-sm md:text-base max-w-2xl mx-auto">
+          「もし落として画面を割ってしまったら…」と不安な方のために、必要な方だけ自由に加入できる専用保証オプションをご用意しています。
         </p>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
-        <div class="bg-slate-800/80 border border-slate-700 p-6 rounded-2xl">
-          <div class="text-emerald-400 text-2xl mb-4"><i class="fas fa-wrench"></i></div>
-          <h3 class="text-lg font-bold mb-2">自然故障に対応</h3>
-          <p class="text-xs text-slate-400 leading-relaxed">急な電源トラブルや動作不良などを迅速にカバーします。</p>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="bg-white border border-emerald-100 p-7 rounded-3xl shadow-sm card-hover">
+          <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-xl mb-4">
+            <i class="fas fa-wrench"></i>
+          </div>
+          <h3 class="font-maru text-lg font-bold text-slate-800 mb-2">自然故障に対応</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">急な電源トラブルや動作不良などを迅速にカバー。毎日の利用をしっかり支えます。</p>
         </div>
-        <div class="bg-slate-800/80 border border-slate-700 p-6 rounded-2xl">
-          <div class="text-emerald-400 text-2xl mb-4"><i class="fas fa-shield-virus"></i></div>
-          <h3 class="text-lg font-bold mb-2">落下・画面破損もサポート</h3>
-          <p class="text-xs text-slate-400 leading-relaxed">うっかり画面が割れてしまった場合も安心のサポート対応。</p>
+        <div class="bg-white border border-emerald-100 p-7 rounded-3xl shadow-sm card-hover">
+          <div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-500 flex items-center justify-center text-xl mb-4">
+            <i class="fas fa-shield-virus"></i>
+          </div>
+          <h3 class="font-maru text-lg font-bold text-slate-800 mb-2">落下・画面破損もサポート</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">うっかり落として画面が割れてしまった場合も、保証加入中なら手厚くサポートいたします。</p>
         </div>
-        <div class="bg-slate-800/80 border border-slate-700 p-6 rounded-2xl">
-          <div class="text-emerald-400 text-2xl mb-4"><i class="fas fa-sync-alt"></i></div>
-          <h3 class="text-lg font-bold mb-2">完済後の継続サブスク</h3>
-          <p class="text-xs text-slate-400 leading-relaxed">完済後も少額で保証のみを継続し、長く大切にお使いいただけます。</p>
+        <div class="bg-white border border-emerald-100 p-7 rounded-3xl shadow-sm card-hover">
+          <div class="w-12 h-12 rounded-2xl bg-teal-50 text-teal-600 flex items-center justify-center text-xl mb-4">
+            <i class="fas fa-sync-alt"></i>
+          </div>
+          <h3 class="font-maru text-lg font-bold text-slate-800 mb-2">所有権移転後の継続も可能</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">レンタル期間満了で自分のスマホになった後も、ご希望に応じて保証だけを継続できます。</p>
         </div>
       </div>
     </div>
   </section>
 
   <!-- お申し込みの流れ -->
-  <section id="flow" class="py-20 px-4 max-w-5xl mx-auto">
-    <div class="text-center mb-16 reveal">
-      <h2 class="text-2xl md:text-3xl font-black text-slate-900 mb-3">ご利用の流れ</h2>
-      <p class="text-slate-600 text-sm">ご来店不要。WebとLINEを使ったスムーズなやり取りで最短即日発送いたします。</p>
+  <section id="flow" class="py-16 md:py-20 px-4 max-w-5xl mx-auto">
+    <div class="text-center mb-14 reveal">
+      <span class="text-emerald-600 font-bold text-xs tracking-wider uppercase block mb-1">FLOW</span>
+      <h2 class="font-maru text-2xl md:text-4xl font-black text-slate-800 mb-3">仮申し込みから到着までの流れ</h2>
+      <p class="text-slate-600 text-sm">ご来店不要。WEBとLINEを使ったスムーズなやり取りで、あなた専用の1台を手配いたします。</p>
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-4 gap-6 reveal">
-      <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 text-center relative">
-        <div class="w-10 h-10 bg-emerald-500 text-white rounded-full flex items-center justify-center font-bold text-sm mx-auto mb-4">1</div>
-        <h3 class="font-bold text-base mb-2">お申し込み</h3>
-        <p class="text-xs text-slate-500">当サイトのWEBフォームからお申し込みください。</p>
+      <div class="bg-white p-6 rounded-3xl shadow-sm border border-slate-200/80 text-center relative">
+        <div class="w-11 h-11 grad-bg text-white rounded-2xl flex items-center justify-center font-maru font-black text-base mx-auto mb-4 shadow-sm">1</div>
+        <h3 class="font-maru font-bold text-base text-slate-800 mb-2">WEB仮申し込み</h3>
+        <p class="text-xs text-slate-600 leading-relaxed">当サイトのWEBフォーム、または公式LINEからお気軽に仮申し込みください。</p>
       </div>
-      <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 text-center relative">
-        <div class="w-10 h-10 bg-emerald-500 text-white rounded-full flex items-center justify-center font-bold text-sm mx-auto mb-4">2</div>
-        <h3 class="font-bold text-base mb-2">独自審査・ご提案</h3>
-        <p class="text-xs text-slate-500">内容をもとに自社基準で審査を行いプランをご提示します。</p>
+      <div class="bg-white p-6 rounded-3xl shadow-sm border border-slate-200/80 text-center relative">
+        <div class="w-11 h-11 grad-bg text-white rounded-2xl flex items-center justify-center font-maru font-black text-base mx-auto mb-4 shadow-sm">2</div>
+        <h3 class="font-maru font-bold text-base text-slate-800 mb-2">独自審査・プラン確定</h3>
+        <p class="text-xs text-slate-600 leading-relaxed">内容をもとに自社基準で柔軟に審査を行い、正式なプランをご提示します。</p>
       </div>
-      <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 text-center relative">
-        <div class="w-10 h-10 bg-emerald-500 text-white rounded-full flex items-center justify-center font-bold text-sm mx-auto mb-4">3</div>
-        <h3 class="font-bold text-base mb-2">頭金ご入金</h3>
-        <p class="text-xs text-slate-500">指定口座へ頭金をご入金いただきます。</p>
+      <div class="bg-white p-6 rounded-3xl shadow-sm border border-slate-200/80 text-center relative">
+        <div class="w-11 h-11 grad-bg text-white rounded-2xl flex items-center justify-center font-maru font-black text-base mx-auto mb-4 shadow-sm">3</div>
+        <h3 class="font-maru font-bold text-base text-slate-800 mb-2">2日以内に初回ご入金</h3>
+        <p class="text-xs text-slate-600 leading-relaxed">プラン確定後<strong>2日以内</strong>に指定口座へお振込み。着金確認で本契約成立・買付開始となります。</p>
       </div>
-      <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 text-center relative">
-        <div class="w-10 h-10 bg-emerald-500 text-white rounded-full flex items-center justify-center font-bold text-sm mx-auto mb-4">4</div>
-        <h3 class="font-bold text-base mb-2">端末のお届け</h3>
-        <p class="text-xs text-slate-500">検品済みの端末を迅速にお届けします。</p>
+      <div class="bg-white p-6 rounded-3xl shadow-sm border border-slate-200/80 text-center relative">
+        <div class="w-11 h-11 grad-bg text-white rounded-2xl flex items-center justify-center font-maru font-black text-base mx-auto mb-4 shadow-sm">4</div>
+        <h3 class="font-maru font-bold text-base text-slate-800 mb-2">10・20・30日に発送</h3>
+        <p class="text-xs text-slate-600 leading-relaxed">丁寧な検品・初期設定を行ったうえで、<strong>毎月10日・20日・30日</strong>に追跡番号付きで発送いたします。</p>
       </div>
     </div>
   </section>
 
   <!-- 最終CTA -->
-  <section class="py-20 px-4 bg-slate-900 text-white text-center">
-    <div class="max-w-2xl mx-auto reveal">
-      <h2 class="text-2xl md:text-3xl font-black mb-6">さあ、新しいスマートフォンを手にしよう</h2>
+  <section class="py-16 md:py-20 px-4 bg-gradient-to-b from-[#faf9f6] to-emerald-100/60 text-center">
+    <div class="max-w-2xl mx-auto reveal bg-white p-8 md:p-12 rounded-3xl shadow-lg shadow-emerald-900/5 border border-emerald-100">
+      <h2 class="font-maru text-2xl md:text-3xl font-black text-slate-800 mb-4">さあ、新しいスマートフォンを手にしよう</h2>
+      <p class="text-slate-600 text-sm md:text-base mb-8">
+        「自分でも利用できるかな？」「どの機種がいいか迷っている」という方も、<br class="hidden sm:inline">まずは無料のWEB仮申し込み・LINE相談からお気軽にどうぞ！
+      </p>
       <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-        <a href="apply.html" class="w-full sm:w-auto bg-emerald-500 hover:bg-emerald-600 text-white text-base md:text-lg font-bold px-10 py-4 rounded-full shadow-lg transition flex items-center justify-center gap-2 btn-bounce">
+        <a href="apply.html" class="w-full sm:w-auto grad-bg hover:opacity-95 text-white text-base font-bold px-8 py-4 rounded-full shadow-md shadow-emerald-500/20 transition flex items-center justify-center gap-2 btn-bounce">
           <i class="fas fa-edit"></i>
-          <span>WEBから審査を申し込む</span>
+          <span>WEBから仮申し込みする</span>
         </a>
-        <a href="https://lin.ee/oBMLe1qp" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto bg-transparent border-2 border-slate-600 hover:bg-[#06C755] hover:border-[#06C755] text-white text-base font-bold px-10 py-4 rounded-full transition flex items-center justify-center gap-2 btn-bounce">
+        <a href="https://lin.ee/oBMLe1qp" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto bg-[#06C755] hover:opacity-90 text-white text-base font-bold px-8 py-4 rounded-full shadow-md shadow-green-500/20 transition flex items-center justify-center gap-2 btn-bounce">
           <i class="fab fa-line text-xl"></i>
           <span>LINEで質問・相談する</span>
         </a>
@@ -454,20 +479,20 @@
   </section>
 
   <!-- フッター -->
-  <footer class="bg-slate-950 text-slate-400 py-12 text-xs border-t border-slate-800">
+  <footer class="bg-slate-800 text-slate-300 py-12 text-xs">
     <div class="max-w-6xl mx-auto px-4 flex flex-col md:flex-row justify-between items-center gap-6">
       <div class="text-center md:text-left">
-        <div class="text-xl font-bold text-white tracking-tight mb-1">Step<span class="text-emerald-500">Link</span></div>
-        <p class="text-slate-500">スマートフォン独自分割プログラム & ツナグ保証</p>
+        <div class="font-maru text-xl font-black text-white tracking-tight mb-1">Step<span class="text-emerald-400">Link</span></div>
+        <p class="text-slate-400">スマートフォンレンタルプログラム & ツナグ保証</p>
       </div>
-      <div class="flex flex-wrap justify-center gap-6 text-slate-300">
-        <a href="terms.html" class="hover:text-white transition">利用規約</a>
-        <a href="privacy.html" class="hover:text-white transition">プライバシーポリシー</a>
-        <a href="mailto:steplink.mobile@gmail.com" class="hover:text-white transition">steplink.mobile@gmail.com</a>
+      <div class="flex flex-wrap justify-center gap-6 text-slate-300 font-medium">
+        <a href="terms.html" class="hover:text-emerald-400 transition">利用規約</a>
+        <a href="privacy.html" class="hover:text-emerald-400 transition">プライバシーポリシー</a>
+        <a href="mailto:steplink.mobile@gmail.com" class="hover:text-emerald-400 transition">steplink.mobile@gmail.com</a>
       </div>
     </div>
-    <div class="max-w-6xl mx-auto px-4 mt-8 pt-8 border-t border-slate-900 text-center text-slate-600">
-      &copy; 2024 Step Link. All rights reserved.
+    <div class="max-w-6xl mx-auto px-4 mt-8 pt-8 border-t border-slate-700/80 text-center text-slate-400">
+      &copy; 2026 Step Link. All rights reserved.
     </div>
   </footer>
 
@@ -478,7 +503,7 @@
 
       function revealOnScroll() {
         const windowHeight = window.innerHeight;
-        const elementVisible = 100;
+        const elementVisible = 80;
 
         reveals.forEach((element) => {
           const elementTop = element.getBoundingClientRect().top;
@@ -489,7 +514,6 @@
       }
 
       window.addEventListener("scroll", revealOnScroll);
-      // 初回ロード時にもチェック
       revealOnScroll();
     });
   </script>
