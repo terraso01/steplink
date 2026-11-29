@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>iPhone 機種・サイズ・カラー比較 | Step Link（ステップリンク）</title>
+  <title>Step Link | スマートフォンレンタル & ツナグ保証</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,8 +16,29 @@
     .font-maru {
       font-family: 'Zen Maru Gothic', sans-serif;
     }
+    .grad-text {
+      background: linear-gradient(135deg, #059669 0%, #0d9488 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
     .grad-bg {
       background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    }
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .card-hover {
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .card-hover:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 30px -10px rgba(16, 185, 129, 0.14);
     }
     .btn-bounce {
       transition: transform 0.2s ease, box-shadow 0.2s ease;
@@ -25,165 +46,438 @@
     .btn-bounce:hover {
       transform: scale(1.02);
     }
+    .btn-bounce:active {
+      transform: scale(0.98);
+    }
   </style>
 </head>
-<body class="bg-[#faf9f6] text-slate-700 leading-relaxed selection:bg-emerald-500 selection:text-white">
+<body class="bg-[#faf9f6] text-slate-700 leading-relaxed selection:bg-emerald-500 selection:text-white overflow-x-hidden">
 
   <!-- ヘッダー -->
-  <header class="bg-white/90 backdrop-blur-md shadow-sm sticky top-0 z-50 border-b border-emerald-100/80">
+  <header class="bg-white/90 backdrop-blur-md shadow-sm sticky top-0 z-50 border-b border-emerald-100/80 transition-all duration-300">
     <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
       <a href="index.html" class="flex items-center gap-2 group">
         <span class="w-8 h-8 rounded-xl grad-bg text-white flex items-center justify-center font-maru font-black text-lg shadow-sm">S</span>
         <span class="text-2xl font-maru font-black text-slate-800 tracking-tight group-hover:text-emerald-600 transition">Step<span class="text-emerald-500">Link</span></span>
       </a>
+      <div class="hidden md:flex items-center gap-6 text-sm font-bold text-slate-600">
+        <a href="#highlights" class="hover:text-emerald-600 transition">おすすめ端末</a>
+        <a href="#pricelist" class="hover:text-emerald-600 transition">全機種料金表</a>
+        <a href="compare.html" class="text-emerald-600 hover:text-emerald-700 transition">機種・サイズ比較</a>
+        <a href="#warranty" class="hover:text-emerald-600 transition">ツナグ保証</a>
+        <a href="#flow" class="hover:text-emerald-600 transition">ご利用の流れ</a>
+      </div>
       <div class="flex items-center gap-3">
-        <a href="index.html" class="hidden sm:inline-flex items-center gap-1.5 text-xs md:text-sm font-bold text-slate-600 hover:text-emerald-600 transition">
-          <i class="fas fa-arrow-left"></i> トップへ戻る
+        <a href="https://lin.ee/oBMLe1qp" target="_blank" rel="noopener noreferrer" class="hidden md:flex items-center gap-1.5 text-slate-600 hover:text-[#06C755] font-bold text-sm transition">
+          <i class="fab fa-line text-xl text-[#06C755]"></i> LINE相談
         </a>
-        <a href="apply.html" class="grad-bg hover:opacity-95 text-white px-5 py-2.5 rounded-full text-xs md:text-sm font-bold transition shadow-md shadow-emerald-500/20 btn-bounce">
-          WEB仮申し込み
+        <a href="apply.html" class="grad-bg hover:opacity-95 text-white px-5 py-2.5 rounded-full text-xs md:text-sm font-bold transition shadow-md shadow-emerald-500/20 flex items-center gap-2 btn-bounce">
+          <span>WEB仮申し込み</span>
         </a>
       </div>
     </div>
   </header>
 
-  <!-- ヒーロータイトル -->
-  <section class="bg-gradient-to-b from-emerald-50/90 to-[#faf9f6] pt-12 pb-10 px-4 text-center">
-    <div class="max-w-3xl mx-auto">
-      <span class="inline-block bg-white border border-emerald-200 text-emerald-700 text-xs font-bold px-4 py-1.5 rounded-full mb-3 shadow-sm">
-        MODEL COMPARISON
-      </span>
-      <h1 class="font-maru text-2xl md:text-4xl font-black text-slate-800 mb-3">
-        iPhone サイズ・重さ・カラー比較
+  <!-- ヒーローセクション -->
+  <section class="bg-gradient-to-b from-emerald-50/90 via-[#f2faf6] to-[#faf9f6] pt-16 pb-20 md:pt-24 md:pb-24 px-4 relative overflow-hidden">
+    <div class="absolute -top-24 -left-24 w-80 h-80 bg-emerald-200/40 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute top-1/3 -right-24 w-80 h-80 bg-amber-100/60 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-4xl mx-auto text-center relative z-10">
+      <div class="inline-flex items-center gap-2 bg-white border border-emerald-200 text-emerald-700 text-xs md:text-sm font-bold px-4 py-2 rounded-full mb-6 shadow-sm">
+        <i class="fas fa-sparkles text-amber-500"></i> クレジットカード不要・独自審査 / 5〜6ヶ月の短期レンタル
+      </div>
+      <h1 class="font-maru text-3xl md:text-5xl font-black text-slate-800 mb-6 leading-tight tracking-tight">
+        これからのあなたを応援。<br>
+        <span class="grad-text">無理なく持てる新しいスマホ</span>を。
       </h1>
-      <p class="text-slate-600 text-sm md:text-base">
-        「片手で持ちやすい大きさは？」「どの色がある？」など、気になるモデルを並べてじっくり比較できます。
+      <p class="text-slate-600 text-base md:text-lg mb-8 max-w-2xl mx-auto leading-relaxed">
+        長期ローンの負担をなくし、半年以内で完了できる安心のスマホレンタルプログラム。<br class="hidden sm:inline">
+        期間満了後は<strong>そのまま端末の所有権をプレゼント</strong>いたします。
       </p>
+
+      <div class="flex flex-wrap justify-center gap-2.5 md:gap-4 mb-10 text-xs md:text-sm font-bold text-slate-700">
+        <span class="bg-white px-4 py-2 rounded-2xl shadow-sm border border-slate-100 flex items-center gap-1.5">
+          <i class="fas fa-check-circle text-emerald-500"></i> 銀行振込でOK
+        </span>
+        <span class="bg-white px-4 py-2 rounded-2xl shadow-sm border border-slate-100 flex items-center gap-1.5">
+          <i class="fas fa-gift text-amber-500"></i> 満了後は自分のものに
+        </span>
+        <span class="bg-white px-4 py-2 rounded-2xl shadow-sm border border-slate-100 flex items-center gap-1.5">
+          <i class="fas fa-shield-alt text-teal-500"></i> 選べる「ツナグ保証」
+        </span>
+      </div>
+      
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a href="apply.html" class="w-full sm:w-auto grad-bg hover:opacity-95 text-white text-base md:text-lg font-bold px-9 py-4 rounded-full shadow-lg shadow-emerald-500/25 transition flex items-center justify-center gap-2 btn-bounce">
+          <i class="fas fa-edit"></i>
+          <span>WEBから仮申し込みする（無料）</span>
+        </a>
+        <a href="https://lin.ee/oBMLe1qp" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto bg-white border-2 border-[#06C755] text-[#059669] hover:bg-[#06C755] hover:text-white text-base font-bold px-8 py-4 rounded-full shadow-sm transition flex items-center justify-center gap-2 btn-bounce">
+          <i class="fab fa-line text-2xl"></i>
+          <span>まずはLINEで気軽に相談</span>
+        </a>
+      </div>
+      <p class="text-xs text-slate-500 mt-4">※仮申し込みの段階では費用は一切かかりません。まずはお気軽にお試しください。</p>
     </div>
   </section>
 
-  <!-- インタラクティブ2〜3機種比較ツール -->
-  <section class="max-w-6xl mx-auto px-4 pb-16">
-    <div class="bg-white rounded-3xl p-5 sm:p-8 shadow-sm border border-slate-200/80">
-      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 pb-4 border-b border-slate-100">
-        <div>
-          <h2 class="font-maru text-lg md:text-xl font-black text-slate-800 flex items-center gap-2">
-            <i class="fas fa-columns text-emerald-500"></i> 気になる機種を並べて比較
-          </h2>
-          <p class="text-xs text-slate-500 mt-1">プルダウンから機種を選ぶと、サイズ・重さ・カラー・料金が自動で切り替わります。</p>
+  <!-- 注目のピックアップ 3モデルセクション -->
+  <section id="highlights" class="py-16 md:py-20 px-4">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-14 reveal">
+        <span class="text-emerald-600 font-bold text-xs tracking-wider uppercase block mb-1">PICK UP</span>
+        <h2 class="font-maru text-2xl md:text-4xl font-black text-slate-800 mb-3">おすすめの厳選ピックアップ機種</h2>
+        <p class="text-slate-600 text-sm md:text-base">お客様のご予算や目的に合わせて選べる、特に人気の3モデルです。</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <!-- ① 最安機種: iPhone 11 -->
+        <div class="bg-white rounded-3xl p-8 shadow-sm border border-slate-200/80 flex flex-col justify-between card-hover reveal">
+          <div>
+            <div class="inline-block bg-slate-100 text-slate-700 text-xs font-bold px-3.5 py-1 rounded-full mb-4">最安・エントリー</div>
+            <h3 class="font-maru text-2xl font-black text-slate-800 mb-1">iPhone 11</h3>
+            <p class="text-xs text-slate-500 mb-6">初期費用を抑えてまずは持ちたい方に</p>
+
+            <div class="bg-[#f8faf9] p-5 rounded-2xl border border-slate-100 mb-6 space-y-3 text-xs">
+              <div class="flex justify-between items-center pb-2 border-b border-slate-200/70">
+                <span class="text-slate-500 font-bold">お支払総額</span>
+                <span class="font-black text-slate-800 text-sm">¥36,000</span>
+              </div>
+              <div class="flex justify-between items-center pb-2 border-b border-slate-200/70">
+                <span class="text-slate-500 font-bold">初回費用</span>
+                <span class="font-black text-slate-800 text-sm">¥6,000</span>
+              </div>
+              <div class="flex justify-between items-center pb-2 border-b border-slate-200/70">
+                <span class="text-slate-500 font-bold">月額レンタル料</span>
+                <span class="font-black text-emerald-600 text-sm">¥5,000 <span class="text-[11px] font-normal text-slate-500">× 6回</span></span>
+              </div>
+              <div class="flex justify-between items-center">
+                <span class="text-slate-500 font-bold">審査ランク目安</span>
+                <span class="px-2.5 py-0.5 bg-slate-200/70 font-bold text-slate-700 rounded-md text-xs">ランク C</span>
+              </div>
+            </div>
+          </div>
+          <a href="apply.html" class="w-full text-center bg-slate-800 hover:bg-emerald-600 text-white font-bold py-3.5 rounded-2xl text-sm transition btn-bounce">
+            この機種で仮申し込み
+          </a>
         </div>
-        <div class="flex flex-wrap gap-2">
-          <button onclick="setPreset(['iphone11', 'iphone13', 'iphone14'])" class="text-xs font-bold bg-emerald-50 hover:bg-emerald-100 text-emerald-700 px-3 py-1.5 rounded-full transition">
-            人気モデル比較 (11 / 13 / 14)
-          </button>
-          <button onclick="setPreset(['iphone13pro', 'iphone14pro', 'iphone15pro'])" class="text-xs font-bold bg-amber-50 hover:bg-amber-100 text-amber-700 px-3 py-1.5 rounded-full transition">
-            Proシリーズ比較
-          </button>
+
+        <!-- ② イチオシ: iPhone 13 -->
+        <div class="bg-white rounded-3xl p-8 shadow-xl shadow-emerald-900/5 border-2 border-emerald-500 flex flex-col justify-between card-hover reveal relative transform md:-translate-y-3">
+          <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-gradient-to-r from-emerald-500 to-teal-500 text-white text-xs font-bold px-6 py-1.5 rounded-full shadow-md whitespace-nowrap">
+            ✨ 圧倒的イチオシ！迷ったらコレ
+          </div>
+          <div class="pt-2">
+            <div class="inline-block bg-emerald-100 text-emerald-800 text-xs font-bold px-3.5 py-1 rounded-full mb-4">大人気バランス機</div>
+            <h3 class="font-maru text-2xl font-black text-slate-800 mb-1">iPhone 13</h3>
+            <p class="text-xs text-slate-500 mb-6">高性能カメラ & 5G対応の王道モデル</p>
+
+            <div class="bg-emerald-50/50 p-5 rounded-2xl border border-emerald-100 mb-6 space-y-3 text-xs">
+              <div class="flex justify-between items-center pb-2 border-b border-emerald-100">
+                <span class="text-slate-600 font-bold">お支払総額</span>
+                <span class="font-black text-slate-800 text-sm">¥72,000</span>
+              </div>
+              <div class="flex justify-between items-center pb-2 border-b border-emerald-100">
+                <span class="text-slate-600 font-bold">初回費用</span>
+                <span class="font-black text-slate-800 text-sm">¥12,000</span>
+              </div>
+              <div class="flex justify-between items-center pb-2 border-b border-emerald-100">
+                <span class="text-slate-600 font-bold">月額レンタル料</span>
+                <span class="font-black text-emerald-600 text-sm">¥12,000 <span class="text-[11px] font-normal text-slate-500">× 5回</span></span>
+              </div>
+              <div class="flex justify-between items-center">
+                <span class="text-slate-600 font-bold">審査ランク目安</span>
+                <span class="px-2.5 py-0.5 bg-emerald-100 font-bold text-emerald-700 rounded-md text-xs">ランク A</span>
+              </div>
+            </div>
+          </div>
+          <a href="apply.html" class="w-full text-center grad-bg hover:opacity-95 text-white font-bold py-3.5 rounded-2xl text-sm transition shadow-md shadow-emerald-500/20 btn-bounce">
+            この機種で仮申し込み
+          </a>
+        </div>
+
+        <!-- ③ iPhone 14 -->
+        <div class="bg-white rounded-3xl p-8 shadow-sm border border-slate-200/80 flex flex-col justify-between card-hover reveal">
+          <div>
+            <div class="inline-block bg-teal-50 text-teal-700 text-xs font-bold px-3.5 py-1 rounded-full mb-4">高スペック安定</div>
+            <h3 class="font-maru text-2xl font-black text-slate-800 mb-1">iPhone 14</h3>
+            <p class="text-xs text-slate-500 mb-6">より長く快適に使える高性能モデル</p>
+
+            <div class="bg-[#f8faf9] p-5 rounded-2xl border border-slate-100 mb-6 space-y-3 text-xs">
+              <div class="flex justify-between items-center pb-2 border-b border-slate-200/70">
+                <span class="text-slate-500 font-bold">お支払総額</span>
+                <span class="font-black text-slate-800 text-sm">¥100,000</span>
+              </div>
+              <div class="flex justify-between items-center pb-2 border-b border-slate-200/70">
+                <span class="text-slate-500 font-bold">初回費用</span>
+                <span class="font-black text-slate-800 text-sm">¥20,000</span>
+              </div>
+              <div class="flex justify-between items-center pb-2 border-b border-slate-200/70">
+                <span class="text-slate-500 font-bold">月額レンタル料</span>
+                <span class="font-black text-emerald-600 text-sm">¥16,000 <span class="text-[11px] font-normal text-slate-500">× 5回</span></span>
+              </div>
+              <div class="flex justify-between items-center">
+                <span class="text-slate-500 font-bold">審査ランク目安</span>
+                <span class="px-2.5 py-0.5 bg-emerald-100 font-bold text-emerald-700 rounded-md text-xs">ランク A</span>
+              </div>
+            </div>
+          </div>
+          <a href="apply.html" class="w-full text-center bg-slate-800 hover:bg-emerald-600 text-white font-bold py-3.5 rounded-2xl text-sm transition btn-bounce">
+            この機種で仮申し込み
+          </a>
         </div>
       </div>
 
-      <!-- 比較テーブル -->
-      <div class="overflow-x-auto">
-        <table class="w-full min-w-[680px] border-collapse text-sm">
+      <!-- 比較ページへの誘導ボタン -->
+      <div class="mt-10 text-center reveal">
+        <a href="compare.html" class="inline-flex items-center gap-2 bg-white border-2 border-emerald-500 text-emerald-700 hover:bg-emerald-50 font-bold text-sm px-7 py-3.5 rounded-full shadow-sm transition btn-bounce">
+          <i class="fas fa-mobile-alt"></i>
+          <span>全機種のサイズ・重さ・カラーバリエーションを詳しく比較する</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 全機種料金表セクション -->
+  <section id="pricelist" class="py-16 md:py-20 px-4 bg-white border-y border-slate-100">
+    <div class="max-w-6xl mx-auto reveal">
+      <div class="text-center mb-12">
+        <span class="text-emerald-600 font-bold text-xs tracking-wider uppercase block mb-1">PRICE LIST</span>
+        <h2 class="font-maru text-2xl md:text-4xl font-black text-slate-800 mb-3">全取り扱い機種 料金・レンタルプラン一覧</h2>
+        <p class="text-slate-600 text-sm md:text-base">iPhone 11からハイエンドProモデルまでの料金プラン一覧です（満了後に所有権移転）。</p>
+      </div>
+
+      <div class="overflow-x-auto shadow-sm rounded-3xl border border-slate-200/80">
+        <table class="w-full text-left border-collapse text-sm">
           <thead>
-            <tr>
-              <th class="w-1/4 p-3 text-left text-xs font-bold text-slate-400 bg-slate-50/70 rounded-tl-2xl">比較項目</th>
-              <th class="w-1/4 p-3 bg-slate-50/70">
-                <select id="select-0" onchange="renderCompare()" class="w-full bg-white border-2 border-emerald-200 rounded-xl px-3 py-2 font-bold text-slate-800 text-sm focus:outline-none focus:border-emerald-500"></select>
-              </th>
-              <th class="w-1/4 p-3 bg-emerald-50/50">
-                <select id="select-1" onchange="renderCompare()" class="w-full bg-white border-2 border-emerald-500 rounded-xl px-3 py-2 font-bold text-slate-800 text-sm focus:outline-none focus:border-emerald-600"></select>
-              </th>
-              <th class="w-1/4 p-3 bg-slate-50/70 rounded-tr-2xl">
-                <select id="select-2" onchange="renderCompare()" class="w-full bg-white border-2 border-emerald-200 rounded-xl px-3 py-2 font-bold text-slate-800 text-sm focus:outline-none focus:border-emerald-500"></select>
-              </th>
+            <tr class="bg-emerald-800 text-white text-xs tracking-wider">
+              <th class="p-4">機種</th>
+              <th class="p-4">初回費用</th>
+              <th class="p-4">月額レンタル料</th>
+              <th class="p-4">回数</th>
+              <th class="p-4">満了時お支払総額</th>
+              <th class="p-4">審査目安</th>
+              <th class="p-4 text-center">仮申し込み</th>
             </tr>
           </thead>
-          <tbody id="compare-body" class="divide-y divide-slate-100">
-            <!-- JSで自動生成 -->
+          <tbody class="divide-y divide-slate-100 text-slate-700 bg-white">
+            <tr class="hover:bg-emerald-50/30 transition">
+              <td class="p-4 font-bold text-slate-800">iPhone 11 <span class="text-[10px] bg-slate-200 text-slate-700 px-2 py-0.5 rounded-full ml-1">最安</span></td>
+              <td class="p-4">¥6,000</td>
+              <td class="p-4 text-emerald-600 font-bold">¥5,000</td>
+              <td class="p-4">6回</td>
+              <td class="p-4 font-semibold">¥36,000</td>
+              <td class="p-4"><span class="px-2 py-0.5 bg-slate-100 font-bold text-slate-600 rounded text-xs">C</span></td>
+              <td class="p-4 text-center"><a href="apply.html" class="inline-block bg-slate-800 hover:bg-emerald-600 text-white font-bold text-xs px-3.5 py-2 rounded-xl transition">選択</a></td>
+            </tr>
+            <tr class="hover:bg-emerald-50/30 transition">
+              <td class="p-4 font-bold text-slate-800">iPhone 12</td>
+              <td class="p-4">¥10,000</td>
+              <td class="p-4 text-emerald-600 font-bold">¥10,000</td>
+              <td class="p-4">5回</td>
+              <td class="p-4 font-semibold">¥60,000</td>
+              <td class="p-4"><span class="px-2 py-0.5 bg-blue-50 font-bold text-blue-600 rounded text-xs">B/C</span></td>
+              <td class="p-4 text-center"><a href="apply.html" class="inline-block bg-slate-800 hover:bg-emerald-600 text-white font-bold text-xs px-3.5 py-2 rounded-xl transition">選択</a></td>
+            </tr>
+            <tr class="hover:bg-emerald-50/30 transition">
+              <td class="p-4 font-bold text-slate-800">iPhone 12 Pro</td>
+              <td class="p-4">¥15,000</td>
+              <td class="p-4 text-emerald-600 font-bold">¥12,000</td>
+              <td class="p-4">5回</td>
+              <td class="p-4 font-semibold">¥75,000</td>
+              <td class="p-4"><span class="px-2 py-0.5 bg-blue-50 font-bold text-blue-600 rounded text-xs">B</span></td>
+              <td class="p-4 text-center"><a href="apply.html" class="inline-block bg-slate-800 hover:bg-emerald-600 text-white font-bold text-xs px-3.5 py-2 rounded-xl transition">選択</a></td>
+            </tr>
+            <tr class="bg-emerald-50/70 hover:bg-emerald-50 transition">
+              <td class="p-4 font-bold text-slate-800">iPhone 13 <span class="text-[10px] bg-emerald-500 text-white px-2 py-0.5 rounded-full ml-1">イチオシ</span></td>
+              <td class="p-4">¥12,000</td>
+              <td class="p-4 text-emerald-600 font-bold">¥12,000</td>
+              <td class="p-4">5回</td>
+              <td class="p-4 font-semibold">¥72,000</td>
+              <td class="p-4"><span class="px-2 py-0.5 bg-emerald-100 font-bold text-emerald-700 rounded text-xs">A</span></td>
+              <td class="p-4 text-center"><a href="apply.html" class="inline-block grad-bg hover:opacity-90 text-white font-bold text-xs px-3.5 py-2 rounded-xl transition shadow-sm">選択</a></td>
+            </tr>
+            <tr class="hover:bg-emerald-50/30 transition">
+              <td class="p-4 font-bold text-slate-800">iPhone 13 Pro</td>
+              <td class="p-4">¥20,000</td>
+              <td class="p-4 text-emerald-600 font-bold">¥16,000</td>
+              <td class="p-4">5回</td>
+              <td class="p-4 font-semibold">¥100,000</td>
+              <td class="p-4"><span class="px-2 py-0.5 bg-emerald-100 font-bold text-emerald-700 rounded text-xs">A</span></td>
+              <td class="p-4 text-center"><a href="apply.html" class="inline-block bg-slate-800 hover:bg-emerald-600 text-white font-bold text-xs px-3.5 py-2 rounded-xl transition">選択</a></td>
+            </tr>
+            <tr class="hover:bg-emerald-50/30 transition">
+              <td class="p-4 font-bold text-slate-800">iPhone 13 Pro Max</td>
+              <td class="p-4">¥25,000</td>
+              <td class="p-4 text-emerald-600 font-bold">¥18,000</td>
+              <td class="p-4">5回</td>
+              <td class="p-4 font-semibold">¥115,000</td>
+              <td class="p-4"><span class="px-2 py-0.5 bg-emerald-100 font-bold text-emerald-700 rounded text-xs">A</span></td>
+              <td class="p-4 text-center"><a href="apply.html" class="inline-block bg-slate-800 hover:bg-emerald-600 text-white font-bold text-xs px-3.5 py-2 rounded-xl transition">選択</a></td>
+            </tr>
+            <tr class="hover:bg-emerald-50/30 transition">
+              <td class="p-4 font-bold text-slate-800">iPhone 14 <span class="text-[10px] bg-teal-100 text-teal-800 px-2 py-0.5 rounded-full ml-1">人気</span></td>
+              <td class="p-4">¥20,000</td>
+              <td class="p-4 text-emerald-600 font-bold">¥16,000</td>
+              <td class="p-4">5回</td>
+              <td class="p-4 font-semibold">¥100,000</td>
+              <td class="p-4"><span class="px-2 py-0.5 bg-emerald-100 font-bold text-emerald-700 rounded text-xs">A</span></td>
+              <td class="p-4 text-center"><a href="apply.html" class="inline-block bg-slate-800 hover:bg-emerald-600 text-white font-bold text-xs px-3.5 py-2 rounded-xl transition">選択</a></td>
+            </tr>
+            <tr class="hover:bg-emerald-50/30 transition">
+              <td class="p-4 font-bold text-slate-800">iPhone 14 Plus</td>
+              <td class="p-4">¥25,000</td>
+              <td class="p-4 text-emerald-600 font-bold">¥18,000</td>
+              <td class="p-4">5回</td>
+              <td class="p-4 font-semibold">¥115,000</td>
+              <td class="p-4"><span class="px-2 py-0.5 bg-emerald-100 font-bold text-emerald-700 rounded text-xs">A</span></td>
+              <td class="p-4 text-center"><a href="apply.html" class="inline-block bg-slate-800 hover:bg-emerald-600 text-white font-bold text-xs px-3.5 py-2 rounded-xl transition">選択</a></td>
+            </tr>
+            <tr class="hover:bg-emerald-50/30 transition">
+              <td class="p-4 font-bold text-slate-800">iPhone 14 Pro</td>
+              <td class="p-4">¥35,000</td>
+              <td class="p-4 text-emerald-600 font-bold">¥20,000</td>
+              <td class="p-4">5回</td>
+              <td class="p-4 font-semibold">¥135,000</td>
+              <td class="p-4"><span class="px-2 py-0.5 bg-amber-100 font-bold text-amber-700 rounded text-xs">S</span></td>
+              <td class="p-4 text-center"><a href="apply.html" class="inline-block bg-slate-800 hover:bg-emerald-600 text-white font-bold text-xs px-3.5 py-2 rounded-xl transition">選択</a></td>
+            </tr>
+            <tr class="hover:bg-emerald-50/30 transition">
+              <td class="p-4 font-bold text-slate-800">iPhone 14 Pro Max</td>
+              <td class="p-4">¥45,000</td>
+              <td class="p-4 text-emerald-600 font-bold">¥22,000</td>
+              <td class="p-4">5回</td>
+              <td class="p-4 font-semibold">¥155,000</td>
+              <td class="p-4"><span class="px-2 py-0.5 bg-amber-100 font-bold text-amber-700 rounded text-xs">S</span></td>
+              <td class="p-4 text-center"><a href="apply.html" class="inline-block bg-slate-800 hover:bg-emerald-600 text-white font-bold text-xs px-3.5 py-2 rounded-xl transition">選択</a></td>
+            </tr>
+            <tr class="hover:bg-emerald-50/30 transition">
+              <td class="p-4 font-bold text-slate-800">iPhone 15</td>
+              <td class="p-4">¥35,000</td>
+              <td class="p-4 text-emerald-600 font-bold">¥20,000</td>
+              <td class="p-4">5回</td>
+              <td class="p-4 font-semibold">¥135,000</td>
+              <td class="p-4"><span class="px-2 py-0.5 bg-amber-100 font-bold text-amber-700 rounded text-xs">S</span></td>
+              <td class="p-4 text-center"><a href="apply.html" class="inline-block bg-slate-800 hover:bg-emerald-600 text-white font-bold text-xs px-3.5 py-2 rounded-xl transition">選択</a></td>
+            </tr>
+            <tr class="hover:bg-emerald-50/30 transition">
+              <td class="p-4 font-bold text-slate-800">iPhone 15 Pro</td>
+              <td class="p-4">¥50,000</td>
+              <td class="p-4 text-emerald-600 font-bold">¥25,000</td>
+              <td class="p-4">5回</td>
+              <td class="p-4 font-semibold">¥175,000</td>
+              <td class="p-4"><span class="px-2 py-0.5 bg-amber-100 font-bold text-amber-700 rounded text-xs">S</span></td>
+              <td class="p-4 text-center"><a href="apply.html" class="inline-block bg-slate-800 hover:bg-emerald-600 text-white font-bold text-xs px-3.5 py-2 rounded-xl transition">選択</a></td>
+            </tr>
+            <tr class="hover:bg-emerald-50/30 transition">
+              <td class="p-4 font-bold text-slate-800">iPhone 15 Pro Max</td>
+              <td class="p-4">¥65,000</td>
+              <td class="p-4 text-emerald-600 font-bold">¥28,000</td>
+              <td class="p-4">5回</td>
+              <td class="p-4 font-semibold">¥205,000</td>
+              <td class="p-4"><span class="px-2 py-0.5 bg-amber-100 font-bold text-amber-700 rounded text-xs">S</span></td>
+              <td class="p-4 text-center"><a href="apply.html" class="inline-block bg-slate-800 hover:bg-emerald-600 text-white font-bold text-xs px-3.5 py-2 rounded-xl transition">選択</a></td>
+            </tr>
           </tbody>
         </table>
       </div>
-    </div>
-  </section>
-
-  <!-- サイズ感・重さの選び方ガイド -->
-  <section class="max-w-6xl mx-auto px-4 pb-16">
-    <div class="text-center mb-8">
-      <h2 class="font-maru text-xl md:text-2xl font-black text-slate-800">大きさ・重さの選び方目安</h2>
-    </div>
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-      <div class="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-sm">
-        <div class="inline-block bg-emerald-100 text-emerald-800 text-xs font-bold px-3 py-1 rounded-full mb-3">軽さ・片手操作重視</div>
-        <h3 class="font-maru font-bold text-lg text-slate-800 mb-2">162g〜174g（6.1インチ）</h3>
-        <p class="text-xs text-slate-600 leading-relaxed mb-3">
-          <strong>対象：iPhone 12 / 13 / 14 / 15</strong><br>
-          ポケットにも収まりやすく、寝転んで操作しても手が疲れにくい黄金バランス。迷ったらこのサイズ感が一番おすすめです。
-        </p>
-      </div>
-      <div class="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-sm">
-        <div class="inline-block bg-amber-100 text-amber-800 text-xs font-bold px-3 py-1 rounded-full mb-3">カメラ・高級感重視</div>
-        <h3 class="font-maru font-bold text-lg text-slate-800 mb-2">187g〜206g（6.1インチ Pro）</h3>
-        <p class="text-xs text-slate-600 leading-relaxed mb-3">
-          <strong>対象：iPhone 12 Pro / 13 Pro / 14 Pro / 15 Pro</strong><br>
-          画面の大きさは標準モデルと同じまま、望遠レンズ付きの3眼カメラと高級フレームを搭載。iPhone 15 Proはチタン採用で187gと軽量化されています。
-        </p>
-      </div>
-      <div class="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-sm">
-        <div class="inline-block bg-teal-100 text-teal-800 text-xs font-bold px-3 py-1 rounded-full mb-3">動画・ゲーム大画面重視</div>
-        <h3 class="font-maru font-bold text-lg text-slate-800 mb-2">203g〜240g（6.7インチ）</h3>
-        <p class="text-xs text-slate-600 leading-relaxed mb-3">
-          <strong>対象：14 Plus / 13 Pro Max / 14 Pro Max / 15 Pro Max</strong><br>
-          YouTubeやNetflix、ゲームを迫力の大画面で楽しみたい方向け。バッテリー持ちもシリーズ最強クラスです。
-        </p>
+      <div class="mt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <p class="text-xs text-slate-500">※上記以外の機種（Google Pixelシリーズ等）も個別にお見積り可能です。</p>
+        <a href="compare.html" class="text-xs md:text-sm font-bold text-emerald-700 hover:text-emerald-500 underline flex items-center gap-1">
+          <span>各機種のサイズ・重さ・カラーを比較表で見る</span>
+          <i class="fas fa-chevron-right text-xs"></i>
+        </a>
       </div>
     </div>
   </section>
 
-  <!-- 全13機種 スペック＆カラー一覧表 -->
-  <section class="max-w-6xl mx-auto px-4 pb-20">
-    <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200/80">
-      <div class="mb-6">
-        <h2 class="font-maru text-xl md:text-2xl font-black text-slate-800 mb-1">全13機種 サイズ・重さ・カラーバリエーション一覧</h2>
-        <p class="text-xs text-slate-500">※ご希望のカラーがある場合は、仮申し込み時またはLINEにてお気軽にお伝えください。</p>
+  <!-- ツナグ保証プログラム セクション -->
+  <section id="warranty" class="py-16 md:py-20 px-4 bg-[#f0f7f4]">
+    <div class="max-w-5xl mx-auto reveal">
+      <div class="text-center mb-12">
+        <div class="inline-block bg-white border border-emerald-200 text-emerald-700 text-xs font-bold px-4 py-1.5 rounded-full mb-3 shadow-sm">
+          ご希望者様向け・任意オプション
+        </div>
+        <h2 class="font-maru text-2xl md:text-4xl font-black text-slate-800 mb-4">ずっと寄り添う保守体制「ツナグ保証」</h2>
+        <p class="text-slate-600 text-sm md:text-base max-w-2xl mx-auto">
+          「もし落として画面を割ってしまったら…」と不安な方のために、必要な方だけ自由に加入できる専用保証オプションをご用意しています。
+        </p>
       </div>
 
-      <div class="overflow-x-auto rounded-2xl border border-slate-200/80">
-        <table class="w-full min-w-[820px] text-left border-collapse text-xs md:text-sm">
-          <thead>
-            <tr class="bg-emerald-800 text-white text-xs">
-              <th class="p-3.5">機種名</th>
-              <th class="p-3.5">画面</th>
-              <th class="p-3.5">サイズ（高さ×幅×厚さ）</th>
-              <th class="p-3.5">重さ</th>
-              <th class="p-3.5">カラーバリエーション</th>
-              <th class="p-3.5">月額レンタル</th>
-              <th class="p-3.5 text-center">仮申込</th>
-            </tr>
-          </thead>
-          <tbody id="all-specs-body" class="divide-y divide-slate-100">
-            <!-- JSで自動生成 -->
-          </tbody>
-        </table>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="bg-white border border-emerald-100 p-7 rounded-3xl shadow-sm card-hover">
+          <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-xl mb-4">
+            <i class="fas fa-wrench"></i>
+          </div>
+          <h3 class="font-maru text-lg font-bold text-slate-800 mb-2">自然故障に対応</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">急な電源トラブルや動作不良などを迅速にカバー。毎日の利用をしっかり支えます。</p>
+        </div>
+        <div class="bg-white border border-emerald-100 p-7 rounded-3xl shadow-sm card-hover">
+          <div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-500 flex items-center justify-center text-xl mb-4">
+            <i class="fas fa-shield-virus"></i>
+          </div>
+          <h3 class="font-maru text-lg font-bold text-slate-800 mb-2">落下・画面破損もサポート</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">うっかり落として画面が割れてしまった場合も、保証加入中なら手厚くサポートいたします。</p>
+        </div>
+        <div class="bg-white border border-emerald-100 p-7 rounded-3xl shadow-sm card-hover">
+          <div class="w-12 h-12 rounded-2xl bg-teal-50 text-teal-600 flex items-center justify-center text-xl mb-4">
+            <i class="fas fa-sync-alt"></i>
+          </div>
+          <h3 class="font-maru text-lg font-bold text-slate-800 mb-2">所有権移転後の継続も可能</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">レンタル期間満了で自分のスマホになった後も、ご希望に応じて保証だけを継続できます。</p>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- ボトムCTA -->
-  <section class="py-16 px-4 bg-gradient-to-b from-[#faf9f6] to-emerald-100/60 text-center">
-    <div class="max-w-2xl mx-auto bg-white p-8 md:p-10 rounded-3xl shadow-lg shadow-emerald-900/5 border border-emerald-100">
-      <h2 class="font-maru text-xl md:text-2xl font-black text-slate-800 mb-3">お気に入りの1台は見つかりましたか？</h2>
-      <p class="text-slate-600 text-xs md:text-sm mb-6">
-        カラーや容量のご相談もLINE・仮申し込みフォームから無料で受け付けております！
+  <!-- お申し込みの流れ -->
+  <section id="flow" class="py-16 md:py-20 px-4 max-w-5xl mx-auto">
+    <div class="text-center mb-14 reveal">
+      <span class="text-emerald-600 font-bold text-xs tracking-wider uppercase block mb-1">FLOW</span>
+      <h2 class="font-maru text-2xl md:text-4xl font-black text-slate-800 mb-3">仮申し込みから到着までの流れ</h2>
+      <p class="text-slate-600 text-sm">ご来店不要。WEBとLINEを使ったスムーズなやり取りで、あなた専用の1台を手配いたします。</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-6 reveal">
+      <div class="bg-white p-6 rounded-3xl shadow-sm border border-slate-200/80 text-center relative">
+        <div class="w-11 h-11 grad-bg text-white rounded-2xl flex items-center justify-center font-maru font-black text-base mx-auto mb-4 shadow-sm">1</div>
+        <h3 class="font-maru font-bold text-base text-slate-800 mb-2">WEB仮申し込み</h3>
+        <p class="text-xs text-slate-600 leading-relaxed">当サイトのWEBフォーム、または公式LINEからお気軽に仮申し込みください。</p>
+      </div>
+      <div class="bg-white p-6 rounded-3xl shadow-sm border border-slate-200/80 text-center relative">
+        <div class="w-11 h-11 grad-bg text-white rounded-2xl flex items-center justify-center font-maru font-black text-base mx-auto mb-4 shadow-sm">2</div>
+        <h3 class="font-maru font-bold text-base text-slate-800 mb-2">独自審査・プラン確定</h3>
+        <p class="text-xs text-slate-600 leading-relaxed">内容をもとに自社基準で柔軟に審査を行い、正式なプランをご提示します。</p>
+      </div>
+      <div class="bg-white p-6 rounded-3xl shadow-sm border border-slate-200/80 text-center relative">
+        <div class="w-11 h-11 grad-bg text-white rounded-2xl flex items-center justify-center font-maru font-black text-base mx-auto mb-4 shadow-sm">3</div>
+        <h3 class="font-maru font-bold text-base text-slate-800 mb-2">2日以内に初回ご入金</h3>
+        <p class="text-xs text-slate-600 leading-relaxed">プラン確定後<strong>2日以内</strong>に指定口座へお振込み。着金確認で本契約成立・買付開始となります。</p>
+      </div>
+      <div class="bg-white p-6 rounded-3xl shadow-sm border border-slate-200/80 text-center relative">
+        <div class="w-11 h-11 grad-bg text-white rounded-2xl flex items-center justify-center font-maru font-black text-base mx-auto mb-4 shadow-sm">4</div>
+        <h3 class="font-maru font-bold text-base text-slate-800 mb-2">10・20・30日に発送</h3>
+        <p class="text-xs text-slate-600 leading-relaxed">丁寧な検品とApple公式の管理機能（MDM）設定を行い、<strong>毎月10日・20日・30日</strong>に発送いたします。<span class="block mt-1 text-[11px] text-slate-400">※改造端末ではなくApple公式の正規管理システムを使用しているため安心です。</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 最終CTA -->
+  <section class="py-16 md:py-20 px-4 bg-gradient-to-b from-[#faf9f6] to-emerald-100/60 text-center">
+    <div class="max-w-2xl mx-auto reveal bg-white p-8 md:p-12 rounded-3xl shadow-lg shadow-emerald-900/5 border border-emerald-100">
+      <h2 class="font-maru text-2xl md:text-3xl font-black text-slate-800 mb-4">さあ、新しいスマートフォンを手にしよう</h2>
+      <p class="text-slate-600 text-sm md:text-base mb-8">
+        「自分でも利用できるかな？」「どの機種がいいか迷っている」という方も、<br class="hidden sm:inline">まずは無料のWEB仮申し込み・LINE相談からお気軽にどうぞ！
       </p>
-      <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
-        <a href="apply.html" class="w-full sm:w-auto grad-bg hover:opacity-95 text-white text-sm md:text-base font-bold px-8 py-3.5 rounded-full shadow-md transition flex items-center justify-center gap-2 btn-bounce">
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a href="apply.html" class="w-full sm:w-auto grad-bg hover:opacity-95 text-white text-base font-bold px-8 py-4 rounded-full shadow-md shadow-emerald-500/20 transition flex items-center justify-center gap-2 btn-bounce">
           <i class="fas fa-edit"></i>
           <span>WEBから仮申し込みする</span>
         </a>
-        <a href="https://lin.ee/oBMLe1qp" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto bg-[#06C755] hover:opacity-90 text-white text-sm md:text-base font-bold px-8 py-3.5 rounded-full shadow-md transition flex items-center justify-center gap-2 btn-bounce">
+        <a href="https://lin.ee/oBMLe1qp" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto bg-[#06C755] hover:opacity-90 text-white text-base font-bold px-8 py-4 rounded-full shadow-md shadow-green-500/20 transition flex items-center justify-center gap-2 btn-bounce">
           <i class="fab fa-line text-xl"></i>
-          <span>LINEで在庫・色を相談</span>
+          <span>LINEで質問・相談する</span>
         </a>
       </div>
     </div>
@@ -197,7 +491,7 @@
         <p class="text-slate-400">スマートフォンレンタルプログラム & ツナグ保証</p>
       </div>
       <div class="flex flex-wrap justify-center gap-6 text-slate-300 font-medium">
-        <a href="index.html" class="hover:text-emerald-400 transition">トップページ</a>
+        <a href="compare.html" class="hover:text-emerald-400 transition">機種・サイズ比較</a>
         <a href="terms.html" class="hover:text-emerald-400 transition">利用規約</a>
         <a href="privacy.html" class="hover:text-emerald-400 transition">プライバシーポリシー</a>
         <a href="mailto:steplink.mobile@gmail.com" class="hover:text-emerald-400 transition">steplink.mobile@gmail.com</a>
@@ -208,361 +502,25 @@
     </div>
   </footer>
 
-  <!-- 機種データ＆比較スクリプト -->
+  <!-- スクロール連動フェードイン用スクリプト -->
   <script>
-    const models = [
-      {
-        id: 'iphone11',
-        name: 'iPhone 11',
-        badge: '最安モデル',
-        screen: '6.1インチ (Liquid Retina)',
-        size: '150.9 × 75.7 × 8.3 mm',
-        weight: '194g',
-        camera: 'デュアルカメラ（広角・超広角）',
-        port: 'Lightning',
-        colors: [
-          { name: 'ブラック', hex: '#1f2020' },
-          { name: 'ホワイト', hex: '#f9f6ef' },
-          { name: 'グリーン', hex: '#aee1cd' },
-          { name: 'イエロー', hex: '#ffe681' },
-          { name: 'パープル', hex: '#d1cdda' },
-          { name: 'レッド', hex: '#ba0c2f' }
-        ],
-        initial: '¥6,000',
-        monthly: '¥5,000 × 6回',
-        total: '¥36,000',
-        rank: 'ランク C'
-      },
-      {
-        id: 'iphone12',
-        name: 'iPhone 12',
-        badge: '軽量・5G対応',
-        screen: '6.1インチ (有機EL)',
-        size: '146.7 × 71.5 × 7.4 mm',
-        weight: '162g',
-        camera: 'デュアルカメラ（広角・超広角）',
-        port: 'Lightning',
-        colors: [
-          { name: 'ブラック', hex: '#232324' },
-          { name: 'ホワイト', hex: '#f6f2ef' },
-          { name: 'ブルー', hex: '#023e73' },
-          { name: 'グリーン', hex: '#d8efd3' },
-          { name: 'パープル', hex: '#b7afe6' },
-          { name: 'レッド', hex: '#d82936' }
-        ],
-        initial: '¥10,000',
-        monthly: '¥10,000 × 5回',
-        total: '¥60,000',
-        rank: 'ランク B/C'
-      },
-      {
-        id: 'iphone12pro',
-        name: 'iPhone 12 Pro',
-        badge: '3眼カメラ入門',
-        screen: '6.1インチ (有機EL)',
-        size: '146.7 × 71.5 × 7.4 mm',
-        weight: '187g',
-        camera: 'トリプルカメラ（広角・超広角・望遠）',
-        port: 'Lightning',
-        colors: [
-          { name: 'グラファイト', hex: '#4c4b49' },
-          { name: 'シルバー', hex: '#e3e4df' },
-          { name: 'ゴールド', hex: '#fcebd3' },
-          { name: 'パシフィックブルー', hex: '#2d4e5c' }
-        ],
-        initial: '¥15,000',
-        monthly: '¥12,000 × 5回',
-        total: '¥75,000',
-        rank: 'ランク B'
-      },
-      {
-        id: 'iphone13',
-        name: 'iPhone 13',
-        badge: '一番人気・イチオシ',
-        screen: '6.1インチ (有機EL)',
-        size: '146.7 × 71.5 × 7.65 mm',
-        weight: '173g',
-        camera: 'デュアルカメラ（シネマティック対応）',
-        port: 'Lightning',
-        colors: [
-          { name: 'ミッドナイト', hex: '#232a31' },
-          { name: 'スターライト', hex: '#faf6f2' },
-          { name: 'ブルー', hex: '#276787' },
-          { name: 'ピンク', hex: '#fadde1' },
-          { name: 'グリーン', hex: '#394c38' },
-          { name: 'レッド', hex: '#bf0013' }
-        ],
-        initial: '¥12,000',
-        monthly: '¥12,000 × 5回',
-        total: '¥72,000',
-        rank: 'ランク A'
-      },
-      {
-        id: 'iphone13pro',
-        name: 'iPhone 13 Pro',
-        badge: '120Hz滑らか画面',
-        screen: '6.1インチ (ProMotion)',
-        size: '146.7 × 71.5 × 7.65 mm',
-        weight: '203g',
-        camera: 'トリプルカメラ（マクロ撮影対応）',
-        port: 'Lightning',
-        colors: [
-          { name: 'グラファイト', hex: '#52514d' },
-          { name: 'シルバー', hex: '#e3e4df' },
-          { name: 'ゴールド', hex: '#fae7cf' },
-          { name: 'シエラブルー', hex: '#9bb5ce' },
-          { name: 'アルパイングリーン', hex: '#505f4e' }
-        ],
-        initial: '¥20,000',
-        monthly: '¥16,000 × 5回',
-        total: '¥100,000',
-        rank: 'ランク A'
-      },
-      {
-        id: 'iphone13promax',
-        name: 'iPhone 13 Pro Max',
-        badge: '大画面ハイエンド',
-        screen: '6.7インチ (ProMotion)',
-        size: '160.8 × 78.1 × 7.65 mm',
-        weight: '238g',
-        camera: 'トリプルカメラ（マクロ撮影対応）',
-        port: 'Lightning',
-        colors: [
-          { name: 'グラファイト', hex: '#52514d' },
-          { name: 'シルバー', hex: '#e3e4df' },
-          { name: 'ゴールド', hex: '#fae7cf' },
-          { name: 'シエラブルー', hex: '#9bb5ce' },
-          { name: 'アルパイングリーン', hex: '#505f4e' }
-        ],
-        initial: '¥25,000',
-        monthly: '¥18,000 × 5回',
-        total: '¥115,000',
-        rank: 'ランク A'
-      },
-      {
-        id: 'iphone14',
-        name: 'iPhone 14',
-        badge: '高スペック定番',
-        screen: '6.1インチ (有機EL)',
-        size: '146.7 × 71.5 × 7.8 mm',
-        weight: '172g',
-        camera: 'デュアルカメラ（暗所性能向上）',
-        port: 'Lightning',
-        colors: [
-          { name: 'ミッドナイト', hex: '#222930' },
-          { name: 'スターライト', hex: '#faf6f2' },
-          { name: 'ブルー', hex: '#a0b4c7' },
-          { name: 'パープル', hex: '#e5ddea' },
-          { name: 'イエロー', hex: '#fff07c' },
-          { name: 'レッド', hex: '#fc0324' }
-        ],
-        initial: '¥20,000',
-        monthly: '¥16,000 × 5回',
-        total: '¥100,000',
-        rank: 'ランク A'
-      },
-      {
-        id: 'iphone14plus',
-        name: 'iPhone 14 Plus',
-        badge: '軽くて大きい6.7型',
-        screen: '6.7インチ (有機EL)',
-        size: '160.8 × 78.1 × 7.8 mm',
-        weight: '203g',
-        camera: 'デュアルカメラ（暗所性能向上）',
-        port: 'Lightning',
-        colors: [
-          { name: 'ミッドナイト', hex: '#222930' },
-          { name: 'スターライト', hex: '#faf6f2' },
-          { name: 'ブルー', hex: '#a0b4c7' },
-          { name: 'パープル', hex: '#e5ddea' },
-          { name: 'イエロー', hex: '#fff07c' },
-          { name: 'レッド', hex: '#fc0324' }
-        ],
-        initial: '¥25,000',
-        monthly: '¥18,000 × 5回',
-        total: '¥115,000',
-        rank: 'ランク A'
-      },
-      {
-        id: 'iphone14pro',
-        name: 'iPhone 14 Pro',
-        badge: 'Dynamic Island搭載',
-        screen: '6.1インチ (常時表示)',
-        size: '147.5 × 71.5 × 7.85 mm',
-        weight: '206g',
-        camera: '4800万画素トリプルカメラ',
-        port: 'Lightning',
-        colors: [
-          { name: 'スペースブラック', hex: '#323130' },
-          { name: 'シルバー', hex: '#e2e3e1' },
-          { name: 'ゴールド', hex: '#f4e8ce' },
-          { name: 'ディープパープル', hex: '#594f63' }
-        ],
-        initial: '¥35,000',
-        monthly: '¥20,000 × 5回',
-        total: '¥135,000',
-        rank: 'ランク S'
-      },
-      {
-        id: 'iphone14promax',
-        name: 'iPhone 14 Pro Max',
-        badge: '大画面×4800万画素',
-        screen: '6.7インチ (常時表示)',
-        size: '160.7 × 77.6 × 7.85 mm',
-        weight: '240g',
-        camera: '4800万画素トリプルカメラ',
-        port: 'Lightning',
-        colors: [
-          { name: 'スペースブラック', hex: '#323130' },
-          { name: 'シルバー', hex: '#e2e3e1' },
-          { name: 'ゴールド', hex: '#f4e8ce' },
-          { name: 'ディープパープル', hex: '#594f63' }
-        ],
-        initial: '¥45,000',
-        monthly: '¥22,000 × 5回',
-        total: '¥155,000',
-        rank: 'ランク S'
-      },
-      {
-        id: 'iphone15',
-        name: 'iPhone 15',
-        badge: 'USB-C対応・パステル色',
-        screen: '6.1インチ (Dynamic Island)',
-        size: '147.6 × 71.6 × 7.8 mm',
-        weight: '171g',
-        camera: '4800万画素デュアルカメラ',
-        port: 'USB-C',
-        colors: [
-          { name: 'ブラック', hex: '#353739' },
-          { name: 'ブルー', hex: '#d5e0e8' },
-          { name: 'グリーン', hex: '#d0decb' },
-          { name: 'イエロー', hex: '#ede6c8' },
-          { name: 'ピンク', hex: '#ebd0d3' }
-        ],
-        initial: '¥35,000',
-        monthly: '¥20,000 × 5回',
-        total: '¥135,000',
-        rank: 'ランク S'
-      },
-      {
-        id: 'iphone15pro',
-        name: 'iPhone 15 Pro',
-        badge: '軽量チタンボディ',
-        screen: '6.1インチ (ProMotion)',
-        size: '146.6 × 70.6 × 8.25 mm',
-        weight: '187g',
-        camera: '4800万画素トリプルカメラ',
-        port: 'USB-C',
-        colors: [
-          { name: 'ブラックチタニウム', hex: '#3b3b3d' },
-          { name: 'ホワイトチタニウム', hex: '#e3e2dd' },
-          { name: 'ブルーチタニウム', hex: '#3d4552' },
-          { name: 'ナチュラルチタニウム', hex: '#b6b0a6' }
-        ],
-        initial: '¥50,000',
-        monthly: '¥25,000 × 5回',
-        total: '¥175,000',
-        rank: 'ランク S'
-      },
-      {
-        id: 'iphone15promax',
-        name: 'iPhone 15 Pro Max',
-        badge: '光学5倍ズーム搭載',
-        screen: '6.7インチ (ProMotion)',
-        size: '159.9 × 76.7 × 8.25 mm',
-        weight: '221g',
-        camera: '4800万画素（5倍光学ズーム）',
-        port: 'USB-C',
-        colors: [
-          { name: 'ブラックチタニウム', hex: '#3b3b3d' },
-          { name: 'ホワイトチタニウム', hex: '#e3e2dd' },
-          { name: 'ブルーチタニウム', hex: '#3d4552' },
-          { name: 'ナチュラルチタニウム', hex: '#b6b0a6' }
-        ],
-        initial: '¥65,000',
-        monthly: '¥28,000 × 5回',
-        total: '¥205,000',
-        rank: 'ランク S'
+    document.addEventListener("DOMContentLoaded", function() {
+      const reveals = document.querySelectorAll(".reveal");
+
+      function revealOnScroll() {
+        const windowHeight = window.innerHeight;
+        const elementVisible = 80;
+
+        reveals.forEach((element) => {
+          const elementTop = element.getBoundingClientRect().top;
+          if (elementTop < windowHeight - elementVisible) {
+            element.classList.add("active");
+          }
+        });
       }
-    ];
 
-    function renderColorBadges(colors) {
-      return colors.map(c => `
-        <span class="inline-flex items-center gap-1.5 bg-slate-50 border border-slate-200/80 rounded-full px-2.5 py-0.5 text-[11px] font-medium text-slate-700 mr-1 mb-1">
-          <span class="w-3 h-3 rounded-full border border-slate-300 inline-block shrink-0" style="background-color: ${c.hex};"></span>
-          ${c.name}
-        </span>
-      `).join('');
-    }
-
-    function initSelects() {
-      const defaults = ['iphone11', 'iphone13', 'iphone14'];
-      [0, 1, 2].forEach(idx => {
-        const sel = document.getElementById(`select-${idx}`);
-        sel.innerHTML = models.map(m => `<option value="${m.id}" ${m.id === defaults[idx] ? 'selected' : ''}>${m.name}</option>`).join('');
-      });
-    }
-
-    function setPreset(ids) {
-      ids.forEach((id, idx) => {
-        document.getElementById(`select-${idx}`).value = id;
-      });
-      renderCompare();
-    }
-
-    function renderCompare() {
-      const selected = [0, 1, 2].map(idx => {
-        const id = document.getElementById(`select-${idx}`).value;
-        return models.find(m => m.id === id);
-      });
-
-      const rows = [
-        { label: '特徴タグ', render: m => `<span class="inline-block bg-emerald-100 text-emerald-800 text-xs font-bold px-3 py-1 rounded-full">${m.badge}</span>` },
-        { label: '画面サイズ', render: m => `<span class="font-bold text-slate-800">${m.screen}</span>` },
-        { label: '本体サイズ<br><span class="text-[11px] font-normal text-slate-400">高さ×幅×厚さ</span>', render: m => `<span class="font-semibold text-slate-700">${m.size}</span>` },
-        { label: '重さ', render: m => `<span class="font-black text-base text-slate-800">${m.weight}</span>` },
-        { label: 'カラーバリエーション', render: m => `<div class="flex flex-wrap">${renderColorBadges(m.colors)}</div>` },
-        { label: 'カメラ性能', render: m => `<span class="text-xs text-slate-600">${m.camera}</span>` },
-        { label: '充電端子', render: m => `<span class="font-bold text-xs px-2.5 py-1 rounded bg-slate-100 text-slate-700">${m.port}</span>` },
-        { label: '初回費用', render: m => `<span class="font-bold text-slate-800">${m.initial}</span>` },
-        { label: '月額レンタル料', render: m => `<span class="font-black text-emerald-600 text-base">${m.monthly}</span>` },
-        { label: '満了時お支払総額', render: m => `<span class="font-bold text-slate-800">${m.total}</span>` },
-        { label: '審査目安', render: m => `<span class="text-xs font-bold text-slate-600">${m.rank}</span>` },
-        { label: 'お申し込み', render: m => `<a href="apply.html" class="inline-block w-full text-center grad-bg hover:opacity-95 text-white font-bold text-xs py-2.5 px-4 rounded-xl shadow-sm transition">この機種で仮申込</a>` }
-      ];
-
-      const tbody = document.getElementById('compare-body');
-      tbody.innerHTML = rows.map(r => `
-        <tr>
-          <td class="p-3.5 font-bold text-xs text-slate-500 bg-slate-50/40 align-top">${r.label}</td>
-          <td class="p-3.5 align-top">${r.render(selected[0])}</td>
-          <td class="p-3.5 align-top bg-emerald-50/20">${r.render(selected[1])}</td>
-          <td class="p-3.5 align-top">${r.render(selected[2])}</td>
-        </tr>
-      `).join('');
-    }
-
-    function renderAllTable() {
-      const tbody = document.getElementById('all-specs-body');
-      tbody.innerHTML = models.map(m => `
-        <tr class="hover:bg-emerald-50/30 transition">
-          <td class="p-3.5 font-bold text-slate-800 whitespace-nowrap">${m.name}</td>
-          <td class="p-3.5 text-slate-600 whitespace-nowrap">${m.screen.split(' ')[0]}</td>
-          <td class="p-3.5 text-slate-600 whitespace-nowrap">${m.size}</td>
-          <td class="p-3.5 font-bold text-slate-800 whitespace-nowrap">${m.weight}</td>
-          <td class="p-3.5">${renderColorBadges(m.colors)}</td>
-          <td class="p-3.5 font-bold text-emerald-600 whitespace-nowrap">${m.monthly}</td>
-          <td class="p-3.5 text-center whitespace-nowrap">
-            <a href="apply.html" class="inline-block bg-slate-800 hover:bg-emerald-600 text-white font-bold text-xs px-3.5 py-2 rounded-xl transition">選択</a>
-          </td>
-        </tr>
-      `).join('');
-    }
-
-    document.addEventListener('DOMContentLoaded', () => {
-      initSelects();
-      renderCompare();
-      renderAllTable();
+      window.addEventListener("scroll", revealOnScroll);
+      revealOnScroll();
     });
   </script>
 
